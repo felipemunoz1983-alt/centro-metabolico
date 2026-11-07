@@ -29,9 +29,9 @@ const services = [
       </svg>
     ),
     number: "02",
-    title: "Entrenamiento Personalizado",
+    title: "Entrenamiento",
     description:
-      "Programas de ejercicio diseñados según tu perfil metabólico, composición corporal y metas. Cada sesión maximiza tu adaptación fisiológica y rendimiento.",
+      "Clases en grupos reducidos —Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo— diseñadas según tu perfil metabólico y tus metas, con un profesor en cada sesión.",
     href: "/entrenamiento",
   },
   {

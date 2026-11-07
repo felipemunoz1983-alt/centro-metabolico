@@ -144,7 +144,7 @@ const jsonLd = {
         name: "Servicios Centro Metabólico",
         itemListElement: [
           { "@type": "Offer", itemOffered: { "@type": "MedicalProcedure", name: "Consulta Médica y Nutricional" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Entrenamiento Personalizado" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Entrenamiento" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Programa Metabólico" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Reto 21 Días" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Recovery" } },

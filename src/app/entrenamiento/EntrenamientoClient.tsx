@@ -52,28 +52,6 @@ const cards = [
     ],
   },
   {
-    id: "personalizado",
-    waLabel: "Entrenamiento Personalizado",
-    badge: "PERSONALIZADO",
-    name: "Entrenamiento\nPersonalizado",
-    tagline: "1 a 1 · A tu medida · Resultados",
-    image: `${BP}/kettebell.webp`,
-    href: "/entrenamiento/personalizado",
-    schedule: [
-      { d: "A convenir", h: "2 días/sem · 1 h" },
-    ],
-    gradient: "linear-gradient(135deg, #78350F 0%, #EAB308 100%)",
-    color: "#EAB308",
-    sessions: "2 días / semana · 1 h",
-    price: "$200.000 / mes",
-    bullets: [
-      "Plan 100% individual, uno a uno con tu profesor",
-      "2 sesiones por semana de 1 hora, a tu ritmo",
-      "Evaluación InBody incluida para medir tu progreso",
-      "Horario flexible, a convenir según tu disponibilidad",
-    ],
-  },
-  {
     id: "funcional",
     waLabel: "Entrenamiento Funcional",
     badge: "FUNCIONAL DINAFIT",
@@ -247,7 +225,7 @@ function TrainingCard({ card, index }: { card: Card; index: number }) {
 
         {/* Créditos (el precio real vive en las tarjetas de créditos) */}
         <p className="mb-6 text-sm font-semibold uppercase tracking-widest" style={{ color: card.color, textShadow: "0 1px 10px rgba(0,0,0,0.65)" }}>
-          {card.id === "personalizado" ? card.price : "Incluido en tu plan"}
+          Incluido en tu plan
         </p>
 
         {/* Expand */}

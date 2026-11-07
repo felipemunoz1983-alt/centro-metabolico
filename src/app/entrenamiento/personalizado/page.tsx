@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { PersonalizadoClient } from "./PersonalizadoClient";
+import { RedirectTo } from "@/components/ui/RedirectTo";
 
+const BASE_PATH = "/centro-metabolico";
+
+/*
+  El Entrenamiento Personalizado (1 a 1, $200.000 al mes) ya no se ofrece.
+  La ruta NO se borra: estaba enlazada desde la portada de entrenamiento y
+  puede estar en mensajes, publicaciones o resultados de Google. Un 404 manda
+  a esa gente a ninguna parte; esto la deja en las clases, que es lo que sí hay.
+
+  `index: false, follow: true` para que Google la saque del indice sin perder
+  el enlace hacia el destino, igual que /evaluaciones/metabolica.
+*/
 export const metadata: Metadata = {
-  title: "Entrenamiento Personalizado",
+  title: "Entrenamiento — Centro Metabólico",
   description:
-    "Entrenamiento personalizado uno a uno: plan 100% individual, 2 sesiones por semana de 1 hora, evaluación InBody incluida y horario a convenir.",
-  alternates: { canonical: "/centro-metabolico/entrenamiento/personalizado/" },
-  openGraph: {
-    title: "Entrenamiento Personalizado — Centro Metabólico",
-    description: "Plan 100% individual, 2 sesiones por semana de 1 hora, InBody incluido. Horario a convenir.",
-    url: "https://felipemunoz1983-alt.github.io/centro-metabolico/entrenamiento/personalizado/",
-    images: [{ url: "/centro-metabolico/fuerza3.webp", width: 1200, height: 630, alt: "Entrenamiento Personalizado — Centro Metabólico" }],
-  },
-  twitter: { card: "summary_large_image", title: "Entrenamiento Personalizado — Centro Metabólico", description: "Plan individual 1 a 1, 2× semana, InBody incluido.", images: ["/centro-metabolico/fuerza3.webp"] },
+    "El entrenamiento personalizado uno a uno ya no está disponible. Revisa las clases de Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional.",
+  alternates: { canonical: `${BASE_PATH}/entrenamiento/` },
+  robots: { index: false, follow: true },
 };
 
 export default function PersonalizadoPage() {
-  return <PersonalizadoClient />;
+  return <RedirectTo to="/entrenamiento" label="Entrenamiento" />;
 }
