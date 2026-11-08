@@ -10,8 +10,8 @@
   temporal y Windows la borro. Aca queda versionada y se puede regenerar en
   cualquier computador con el repo clonado.
 
-  Fotos y logo salen de ../../public, las mismas del sitio, asi que si cambia
-  una foto el flyer cambia con ella. Las fuentes son las de la marca —Bebas
+  Las fotos salen de ../../public, las mismas del sitio, asi que si cambia una
+  foto el flyer cambia con ella. Sin logo: ver la nota en el <body>. Las fuentes son las de la marca —Bebas
   Neue y Montserrat— cargadas de Google Fonts, igual que en el sitio.
 
   Para regenerar, desde la raiz del repo:
@@ -40,9 +40,6 @@
   }
   /* Tinte de marca muy leve: cada clase con su temperatura. */
   .tinte { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .30; }
-
-  .top { position: absolute; top: 180px; left: 0; right: 0; display: flex; justify-content: center; }
-  .logo { height: 192px; width: auto; filter: brightness(0) invert(1); }
 
   .bottom {
     position: absolute; left: 0; right: 0; bottom: 230px;
@@ -102,14 +99,15 @@
 </style>
 </head>
 <body>
+  <!--
+    SIN LOGO. La parte de arriba se deja limpia: en una historia es donde
+    Instagram pone el avatar y el nombre de la cuenta, asi que el logo competia
+    con eso. La marca igual queda en el pie (@centrometabolico) y en el color.
+  -->
   <div class="story">
     <img class="foto" id="foto" alt="">
     <div class="tinte" id="tinte"></div>
     <div class="velo"></div>
-
-    <div class="top">
-      <img class="logo" src="../../public/logo-cm.png" alt="Centro Metabólico">
-    </div>
 
     <div class="bottom">
       <span class="badge" id="badge"></span>
