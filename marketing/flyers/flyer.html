@@ -18,6 +18,7 @@
     python -m http.server 8080
     y abrir  http://localhost:8080/marketing/flyers/flyer.html?clase=pilates
   Clases: pilates · funcional · fuerza · hibrido · boxeo
+  Formatos: por defecto historia 1080x1920; &formato=post da 1080x1350 (feed).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,6 +97,27 @@
   }
 
   .franja { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; }
+
+  /*
+    FORMATO POST (4:5, 1080x1350) — el del feed.
+
+    No es la historia escalada: cambia la proporcion, no el tamano. En 9:16
+    sobran 570px de alto para que la foto respire; en 4:5 hay que apretar el
+    bloque de texto o se come la imagen entera. Por eso bajan los cuerpos de
+    letra y los margenes, no todo por igual.
+  */
+  body.post, body.post html { height: 1350px; }
+  body.post .story { height: 1350px; }
+  body.post .bottom { bottom: 110px; padding: 0 64px; }
+  body.post .badge { font-size: 23px; padding: 13px 28px; margin-bottom: 26px; }
+  body.post .nombre { font-size: 118px; }
+  body.post .nombre.corto { font-size: 136px; }
+  body.post .tagline { margin-top: 18px; font-size: 31px; }
+  body.post .horarios { margin-top: 30px; gap: 11px; max-width: 880px; }
+  body.post .chip { font-size: 23px; padding: 12px 20px; border-radius: 15px; }
+  body.post .precio { margin-top: 32px; font-size: 26px; }
+  body.post .cta { margin-top: 28px; padding: 28px 0; font-size: 33px; border-radius: 28px; }
+  body.post .pie { margin-top: 18px; font-size: 22px; }
 </style>
 </head>
 <body>
@@ -194,8 +216,16 @@ const CLASES = {
   },
 };
 
-const id = new URLSearchParams(location.search).get("clase") || "pilates";
+const params = new URLSearchParams(location.search);
+const id = params.get("clase") || "pilates";
 const c = CLASES[id];
+
+// ?formato=post -> 1080x1350 (feed). Por defecto, historia 1080x1920.
+const esPost = params.get("formato") === "post";
+if (esPost) {
+  document.body.classList.add("post");
+  document.documentElement.style.height = "1350px";
+}
 
 const foto = document.getElementById("foto");
 foto.src = "../../public/" + c.img;

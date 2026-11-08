@@ -1,12 +1,19 @@
 # Flyers de clase
 
-Historias de Instagram (1080×1920) de las cinco disciplinas.
+Los mismos cinco flyers en dos formatos:
 
 ```
-png/pilates.png  png/funcional.png  png/fuerza.png  png/hibrido.png  png/boxeo.png
+png/       historia · 1080×1920 (9:16)
+png-post/  feed     · 1080×1350 (4:5)
 ```
 
-Listas para subir. El generador es `flyer.html`.
+con `pilates`, `funcional`, `fuerza`, `hibrido` y `boxeo` en cada carpeta.
+Listos para subir. El generador es `flyer.html`.
+
+El 4:5 **no es el 9:16 recortado**: cambia la proporción, no el tamaño. En la
+historia sobran 570 px de alto para que la foto respire; en el post hay que
+apretar el bloque de texto o se come la imagen. Por eso bajan los cuerpos de
+letra y los márgenes, y no todo por igual.
 
 ## Por qué están en el repo
 
@@ -28,7 +35,9 @@ python -m http.server 8080
 y abrir `http://localhost:8080/marketing/flyers/flyer.html?clase=pilates`.
 Clases: `pilates`, `funcional`, `fuerza`, `hibrido`, `boxeo`.
 
-Capturar a 1080×1920 sin márgenes. La página avisa que terminó de cargar
+Para el del feed, agregar `&formato=post`.
+
+Capturar al tamaño que corresponda —1080×1920 o 1080×1350— sin márgenes. La página avisa que terminó de cargar
 poniendo `data-listo="1"` en el `<html>`; hay que esperar eso antes de capturar,
 o la foto o las fuentes salen a medias.
 
