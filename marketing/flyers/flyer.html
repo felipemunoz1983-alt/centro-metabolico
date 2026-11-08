@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer de clase — Centro Metabólico</title>
+<!--
+  Generador de los flyers de clase, 1080x1920 (historia de Instagram).
+
+  Vive en el repo a proposito: la version anterior quedo en una carpeta
+  temporal y Windows la borro. Aca queda versionada y se puede regenerar en
+  cualquier computador con el repo clonado.
+
+  Fotos y logo salen de ../../public, las mismas del sitio, asi que si cambia
+  una foto el flyer cambia con ella. Las fuentes son las de la marca —Bebas
+  Neue y Montserrat— cargadas de Google Fonts, igual que en el sitio.
+
+  Para regenerar, desde la raiz del repo:
+    python -m http.server 8080
+    y abrir  http://localhost:8080/marketing/flyers/flyer.html?clase=pilates
+  Clases: pilates · funcional · fuerza · hibrido · boxeo
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: "Montserrat", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .story { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Velo vertical: deja ver la foto arriba y asegura contraste abajo. */
+  .velo {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top,
+      rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.80) 28%,
+      rgba(0,0,0,0.42) 58%, rgba(0,0,0,0.30) 78%, rgba(0,0,0,0.55) 100%);
+  }
+  /* Tinte de marca muy leve: cada clase con su temperatura. */
+  .tinte { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .30; }
+
+  .top { position: absolute; top: 180px; left: 0; right: 0; display: flex; justify-content: center; }
+  .logo { height: 192px; width: auto; filter: brightness(0) invert(1); }
+
+  .bottom {
+    position: absolute; left: 0; right: 0; bottom: 230px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 0 76px;
+  }
+
+  .badge {
+    display: inline-block; border-radius: 999px; padding: 16px 34px;
+    font-size: 26px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase;
+    background: rgba(0,0,0,.55); margin-bottom: 40px;
+  }
+
+  .nombre {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: 152px; line-height: .95; letter-spacing: .02em;
+    color: #fff; white-space: pre-line;
+    text-shadow: 0 6px 44px rgba(0,0,0,.8);
+  }
+  .nombre.corto { font-size: 176px; }
+
+  .tagline {
+    margin-top: 26px; font-size: 36px; font-weight: 500; line-height: 1.35;
+    color: rgba(255,255,255,.80); text-shadow: 0 2px 20px rgba(0,0,0,.7);
+  }
+
+  .horarios {
+    margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+    max-width: 920px;
+  }
+  .chip {
+    border-radius: 18px; padding: 15px 26px;
+    font-size: 26px; font-weight: 600; color: #fff;
+    background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.26);
+    backdrop-filter: blur(6px);
+  }
+
+  .precio {
+    margin-top: 52px; font-size: 30px; font-weight: 800;
+    letter-spacing: .2em; text-transform: uppercase;
+    text-shadow: 0 2px 18px rgba(0,0,0,.75);
+  }
+
+  .cta {
+    margin-top: 44px; width: 100%;
+    border-radius: 34px; padding: 34px 0;
+    font-size: 38px; font-weight: 800; color: #fff;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.36);
+    backdrop-filter: blur(8px);
+  }
+  .pie {
+    margin-top: 26px; font-size: 25px; font-weight: 600; letter-spacing: .06em;
+    color: rgba(255,255,255,.66);
+  }
+
+  .franja { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; }
+</style>
+</head>
+<body>
+  <div class="story">
+    <img class="foto" id="foto" alt="">
+    <div class="tinte" id="tinte"></div>
+    <div class="velo"></div>
+
+    <div class="top">
+      <img class="logo" src="../../public/logo-cm.png" alt="Centro Metabólico">
+    </div>
+
+    <div class="bottom">
+      <span class="badge" id="badge"></span>
+      <h1 class="nombre" id="nombre"></h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="horarios" id="horarios"></div>
+      <p class="precio" id="precio"></p>
+      <div class="cta" id="cta">Reserva tu cupo</div>
+      <p class="pie">+56 9 9137 7915 · @centrometabolico</p>
+    </div>
+
+    <div class="franja" id="franja"></div>
+  </div>
+
+<script>
+/*
+  Los horarios y los colores son los mismos de la parrilla del sitio
+  (src/app/entrenamiento/EntrenamientoClient.tsx). Si cambia uno alla, hay que
+  cambiarlo aca: son dos fuentes, y es el precio de que el flyer sea una
+  imagen y no una pagina.
+*/
+const CLASES = {
+  pilates: {
+    badge: "Pilates Reformer",
+    nombre: "Pilates",
+    corto: true,
+    tagline: "Control · Postura · Precisión",
+    img: "pilates-card.webp",
+    pos: "50% 50%",
+    color: "#EC4899",
+    tinte: "linear-gradient(135deg, #831843 0%, #EC4899 100%)",
+    horarios: [
+      "Lun a Vie 08:00 · 09:00 · 10:00",
+      "Lun a Jue 18:00 · 19:00 · 20:00",
+      "Sáb 09:00 · 11:00",
+      "Dom 10:00",
+    ],
+    cta: "Reserva tu cama reformer",
+  },
+  funcional: {
+    badge: "Funcional Dinafit",
+    nombre: "Entrenamiento\nFuncional",
+    tagline: "Velocidad · Coordinación · Agilidad",
+    img: "funcional.webp",
+    pos: "42% 45%",
+    color: "#00AEEF",
+    tinte: "linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%)",
+    horarios: ["Lun a Jue 18:00", "Lun y Mié 19:00", "Sáb 10:00"],
+  },
+  fuerza: {
+    badge: "Fuerza Ironfit",
+    nombre: "Entrenamiento\nde Fuerza",
+    tagline: "Potencia · Músculo · Rendimiento",
+    img: "fuerza4.webp",
+    pos: "50% 42%",
+    color: "#F97316",
+    tinte: "linear-gradient(135deg, #1C1917 0%, #44403C 100%)",
+    horarios: [
+      "Lun, Mar, Mié y Vie 08:00",
+      "Mié 12:30",
+      "Lun a Jue 18:00 · 19:00",
+      "Dom 10:00 · 11:00",
+    ],
+  },
+  hibrido: {
+    badge: "Híbrido",
+    nombre: "Entrenamiento\nHíbrido",
+    tagline: "Fuerza + Resistencia · Estilo Hyrox",
+    img: "hibrido.webp",
+    pos: "28% 50%",
+    color: "#7C3AED",
+    tinte: "linear-gradient(135deg, #2E1065 0%, #7C3AED 100%)",
+    horarios: ["Mar y Jue 19:00"],
+  },
+  boxeo: {
+    badge: "Boxeo Funcional",
+    nombre: "Boxeo\nFuncional",
+    tagline: "Técnica · Reacción · Descarga",
+    img: "boxeo.webp",
+    pos: "50% 40%",
+    color: "#DC2626",
+    tinte: "linear-gradient(135deg, #450A0A 0%, #DC2626 100%)",
+    horarios: ["Mar y Jue 18:00"],
+  },
+};
+
+const id = new URLSearchParams(location.search).get("clase") || "pilates";
+const c = CLASES[id];
+
+const foto = document.getElementById("foto");
+foto.src = "../../public/" + c.img;
+foto.style.objectPosition = c.pos;
+
+document.getElementById("tinte").style.background = c.tinte;
+
+const badge = document.getElementById("badge");
+badge.textContent = c.badge;
+badge.style.color = c.color;
+badge.style.border = "1px solid " + c.color + "88";
+
+const nombre = document.getElementById("nombre");
+nombre.textContent = c.nombre;
+if (c.corto) nombre.classList.add("corto");
+
+document.getElementById("tagline").textContent = c.tagline;
+
+document.getElementById("horarios").innerHTML =
+  c.horarios.map(h => '<span class="chip">' + h + '</span>').join("");
+
+const precio = document.getElementById("precio");
+// Todas las clases entran en el plan: ya no hay servicio 1 a 1 con precio propio.
+precio.textContent = "Incluido en tu plan";
+precio.style.color = c.color;
+
+document.getElementById("cta").textContent = c.cta || "Reserva tu cupo";
+document.getElementById("franja").style.background = c.color;
+
+// Señal para el renderizador: fuentes y foto listas.
+Promise.all([document.fonts.ready, foto.decode().catch(() => {})])
+  .then(() => { document.documentElement.setAttribute("data-listo", "1"); });
+</script>
+</body>
+</html>
