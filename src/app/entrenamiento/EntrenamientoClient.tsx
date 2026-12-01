@@ -63,8 +63,7 @@ const cards = [
     image: `${BP}/funcional.webp`,
     href: "/entrenamiento/funcional",
     schedule: [
-      { d: "Lun a Jue", h: "18:00" },
-      { d: "Lun y Mié", h: "19:00" },
+      { d: "Lun y Mié", h: "18:00, 19:00" },
       { d: "Sáb", h: "10:00" },
     ],
     gradient: "linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%)",
@@ -308,7 +307,7 @@ const ROWS: { time: string; cells: Record<string, string[]> }[] = [
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"] } },
   { time: "11:00", cells: { Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
-  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Funcional", "Fuerza", "Pilates", "Boxeo"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Funcional", "Fuerza", "Boxeo"] } },
+  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Pilates", "Boxeo"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Boxeo"] } },
   { time: "19:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Híbrido"] } },
   { time: "20:00", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"] } },
 ];
