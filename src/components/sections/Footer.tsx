@@ -37,7 +37,7 @@ export function Footer() {
                   <circle cx="12" cy="12" r="9" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5V12l3 2" />
                 </svg>
-                Lun a Dom · 08:00 – 21:00
+                Lun a Dom · 07:30 – 21:00
               </span>
               <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-sky-200/70 transition-colors hover:text-sky-100">
                 <svg className="h-4 w-4 flex-shrink-0" style={{ color: "var(--brand)" }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>

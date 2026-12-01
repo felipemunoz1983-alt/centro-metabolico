@@ -170,7 +170,7 @@ export function PilatesClient() {
               </div>
 
               <p className="mb-4 text-sm leading-snug" style={{ color: "rgba(255,255,255,0.7)" }}>
-                <span className="font-bold" style={{ color: PILATES }}>Horarios:</span> Lun a Mié 07:30, 08:30, 09:30 y 10:30 · Jue 08:30 y 09:30 · Vie 07:30, 08:30 y 09:30 · Lun a Mié 18:00, 19:00 y 20:00 · Mié 19:30, 20:30, 21:30 y 22:30 · Jue 20:00 · Sáb 09:00 y 10:00 · Dom 09:00, 10:00 y 11:00
+                <span className="font-bold" style={{ color: PILATES }}>Horarios:</span> Lun a Mié 07:30, 08:30, 09:30 y 10:30 · Jue 08:30 y 09:30 · Vie 07:30, 08:30 y 09:30 · Lun a Mié 18:00, 19:00 y 20:00 · Jue 20:00 · Sáb 09:00 y 10:00 · Dom 09:00, 10:00 y 11:00
               </p>
 
               <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "rgba(255,255,255,0.4)" }}>Plan mensual · sin compromiso · sirve en todas las disciplinas</p>

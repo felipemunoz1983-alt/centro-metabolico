@@ -39,7 +39,6 @@ const cards = [
       { d: "Jue", h: "08:30, 09:30" },
       { d: "Vie", h: "07:30, 08:30, 09:30" },
       { d: "Lun a Mié", h: "18:00, 19:00, 20:00" },
-      { d: "Mié", h: "19:30, 20:30, 21:30, 22:30" },
       { d: "Jue", h: "20:00" },
       { d: "Sáb", h: "09:00, 10:00" },
       { d: "Dom", h: "09:00, 10:00, 11:00" },
@@ -311,11 +310,7 @@ const ROWS: { time: string; cells: Record<string, string[]> }[] = [
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
   { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Funcional", "Fuerza", "Pilates", "Boxeo"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Funcional", "Fuerza", "Boxeo"] } },
   { time: "19:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Híbrido"] } },
-  { time: "19:30", cells: { "Mié": ["Pilates"] } },
   { time: "20:00", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"] } },
-  { time: "20:30", cells: { "Mié": ["Pilates"] } },
-  { time: "21:30", cells: { "Mié": ["Pilates"] } },
-  { time: "22:30", cells: { "Mié": ["Pilates"] } },
 ];
 
 /**
