@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-const DEFAULT_URL = "https://centro-metabolico-agendamiento.vercel.app/reservar";
+const DEFAULT_URL = "https://agenda.metabolicpro.cl/reservar";
 
 export function AgendaModal() {
   const [open, setOpen] = useState(false);
@@ -13,7 +13,7 @@ export function AgendaModal() {
     // (permite deep-links por profesional/servicio: /reservar?servicio=..&pro=..)
     const handleClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest("a");
-      if (anchor?.href?.includes("centro-metabolico-agendamiento.vercel.app")) {
+      if (anchor?.href?.includes("agenda.metabolicpro.cl")) {
         e.preventDefault();
         setUrl(anchor.href);
         setOpen(true);

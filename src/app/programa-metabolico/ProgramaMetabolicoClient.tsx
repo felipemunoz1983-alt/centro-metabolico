@@ -13,7 +13,7 @@ const VIOLET = "#A78BFA";
 // "Programa Metabolico" a secas cae siempre en el primero por orden alfabetico
 // (el Basico), asi que cada plan lleva su nombre completo. El CTA generico no
 // preselecciona: deja elegir en la lista.
-const AGENDA_URL = "https://centro-metabolico-agendamiento.vercel.app/reservar";
+const AGENDA_URL = "https://agenda.metabolicpro.cl/reservar";
 const AGENDA_BASICO = `${AGENDA_URL}?servicio=Programa%20Metab%C3%B3lico%20B%C3%A1sico`;
 const AGENDA_PRO = `${AGENDA_URL}?servicio=Programa%20Metab%C3%B3lico%20Pro`;
 

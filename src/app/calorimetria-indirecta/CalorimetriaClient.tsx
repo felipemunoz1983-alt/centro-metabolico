@@ -20,7 +20,7 @@ const DATA = {
   entregaResultados: "[DATO POR CONFIRMAR]", // ej: "el mismo día"
   // URL de la agenda. El servicio debe existir en el sistema de reservas.
   agendaUrl:
-    "https://centro-metabolico-agendamiento.vercel.app/reservar?servicio=Calorimetr%C3%ADa%20Indirecta",
+    "https://agenda.metabolicpro.cl/reservar?servicio=Calorimetr%C3%ADa%20Indirecta",
 };
 
 /* Variables del informe. `confirmar: true` = depende del equipo/protocolo real
@@ -1025,7 +1025,7 @@ export function CalorimetriaClient() {
             style={{ boxShadow: "0 4px 32px rgba(0,0,0,0.1)" }}
           >
             <iframe
-              src="https://centro-metabolico-agendamiento.vercel.app/reservar?servicio=Calorimetr%C3%ADa%20Indirecta"
+              src="https://agenda.metabolicpro.cl/reservar?servicio=Calorimetr%C3%ADa%20Indirecta"
               title="Reservar evaluación de calorimetría indirecta — Centro Metabólico"
               style={{ width: "100%", minHeight: "620px", border: "none", display: "block" }}
               scrolling="yes"

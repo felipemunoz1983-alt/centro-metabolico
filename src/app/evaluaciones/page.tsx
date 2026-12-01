@@ -116,7 +116,7 @@ export default function EvaluacionesPage() {
         {/* Fallback CTA */}
         <div className="mt-10 text-center">
           <Link
-            href={"https://centro-metabolico-agendamiento.vercel.app/reservar?cat=Evaluaciones"}
+            href={"https://agenda.metabolicpro.cl/reservar?cat=Evaluaciones"}
             className="inline-flex items-center gap-2 rounded-2xl px-7 py-3.5 text-sm font-semibold text-white transition-all"
             style={{ backgroundColor: "var(--brand)" }}
           >

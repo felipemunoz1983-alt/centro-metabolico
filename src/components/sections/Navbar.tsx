@@ -25,7 +25,7 @@ const navLinks = [
 ];
 
 const PROGRAMA_HREF = "/programa-metabolico";
-const PORTAL_URL = "https://centro-metabolico-agendamiento.vercel.app/portal";
+const PORTAL_URL = "https://agenda.metabolicpro.cl/portal";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -260,7 +260,7 @@ export function Navbar() {
               Portal clientes
             </a>
             <a
-              href={"https://centro-metabolico-agendamiento.vercel.app/reservar"}
+              href={"https://agenda.metabolicpro.cl/reservar"}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-xl px-5 py-2 text-sm font-semibold text-white transition-all"

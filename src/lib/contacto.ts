@@ -15,7 +15,7 @@ export const WHATSAPP = "https://wa.me/56991377915";
 
 /** Área "Mis clases" del SaaS: login del paciente y reserva con sus créditos. */
 export const CLASES_URL =
-  "https://centro-metabolico-agendamiento.vercel.app/clases";
+  "https://agenda.metabolicpro.cl/clases";
 
 /** WhatsApp con la disciplina ya escrita, para que nadie tenga que explicarla. */
 export function waPlan(disciplina: string): string {
@@ -24,7 +24,7 @@ export function waPlan(disciplina: string): string {
 }
 
 /** Base del SaaS, para armar enlaces sin repetir el dominio. */
-const SAAS = "https://centro-metabolico-agendamiento.vercel.app";
+const SAAS = "https://agenda.metabolicpro.cl";
 
 export type CompromisoSlug = "mensual" | "trimestral" | "semestral" | "anual";
 

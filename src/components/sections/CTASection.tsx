@@ -5,7 +5,7 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const AGENDA_BASE = "https://centro-metabolico-agendamiento.vercel.app/reservar";
+const AGENDA_BASE = "https://agenda.metabolicpro.cl/reservar";
 
 /**
  * `servicio`: si se pasa, el botón agenda SOLO ese servicio (deep-link
