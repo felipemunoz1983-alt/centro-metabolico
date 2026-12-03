@@ -4,9 +4,7 @@ import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Navbar } from "@/components/sections/Navbar";
 import { AgendaModal } from "@/components/ui/AgendaModal";
-
-const BASE_URL = "https://felipemunoz1983-alt.github.io";
-const BASE_PATH = "/centro-metabolico";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -33,7 +31,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Centro Metabólico — Ciencia de Precisión para tu Metabolismo",
     template: "%s | Centro Metabólico",
@@ -70,19 +68,19 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: `${BASE_PATH}/`,
+    canonical: `/`,
   },
   openGraph: {
     type: "website",
     locale: "es_CL",
-    url: `${BASE_URL}${BASE_PATH}/`,
+    url: `${SITE_URL}/`,
     siteName: "Centro Metabólico",
     title: "Centro Metabólico — Ciencia de Precisión para tu Metabolismo",
     description:
       "Evaluaciones metabólicas avanzadas, nutrición de precisión y entrenamiento personalizado basado en evidencia científica.",
     images: [
       {
-        url: `${BASE_PATH}/energy.webp`,
+        url: `/energy.webp`,
         width: 1200,
         height: 630,
         alt: "Centro Metabólico — Ciencia de Precisión para tu Metabolismo",
@@ -94,7 +92,7 @@ export const metadata: Metadata = {
     title: "Centro Metabólico — Ciencia de Precisión para tu Metabolismo",
     description:
       "Evaluaciones metabólicas avanzadas, nutrición de precisión y entrenamiento personalizado.",
-    images: [`${BASE_PATH}/energy.webp`],
+    images: [`/energy.webp`],
   },
   other: {
     "theme-color": "#00AEEF",
@@ -106,11 +104,11 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "MedicalBusiness",
-      "@id": `${BASE_URL}${BASE_PATH}/#organization`,
+      "@id": `${SITE_URL}/#organization`,
       name: "Centro Metabólico",
-      url: `${BASE_URL}${BASE_PATH}/`,
-      logo: `${BASE_URL}${BASE_PATH}/logo123.png`,
-      image: `${BASE_URL}${BASE_PATH}/energy.webp`,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo123.png`,
+      image: `${SITE_URL}/energy.webp`,
       description:
         "Centro especializado en evaluación metabólica avanzada, nutrición de precisión, entrenamiento personalizado y medicina deportiva en Santiago, Chile.",
       telephone: "+56991377915",
@@ -153,47 +151,47 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${BASE_URL}${BASE_PATH}/#website`,
-      url: `${BASE_URL}${BASE_PATH}/`,
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
       name: "Centro Metabólico",
-      publisher: { "@id": `${BASE_URL}${BASE_PATH}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "es-CL",
     },
     {
       "@type": "WebPage",
-      "@id": `${BASE_URL}${BASE_PATH}/#webpage`,
-      url: `${BASE_URL}${BASE_PATH}/`,
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
       name: "Centro Metabólico — Ciencia de Precisión para tu Metabolismo",
-      isPartOf: { "@id": `${BASE_URL}${BASE_PATH}/#website` },
-      about: { "@id": `${BASE_URL}${BASE_PATH}/#organization` },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
       description:
         "Evaluaciones metabólicas avanzadas, nutrición de precisión y entrenamiento personalizado basado en evidencia científica.",
       inLanguage: "es-CL",
     },
     {
       "@type": "Person",
-      "@id": `${BASE_URL}${BASE_PATH}/#valeska-vidal`,
+      "@id": `${SITE_URL}/#valeska-vidal`,
       name: "Valeska Vidal",
       jobTitle: "Nutricionista Clínica y Deportiva",
-      worksFor: { "@id": `${BASE_URL}${BASE_PATH}/#organization` },
+      worksFor: { "@id": `${SITE_URL}/#organization` },
       description:
         "Especialista en evaluación metabólica avanzada y nutrición de precisión con más de 8 años de experiencia.",
     },
     {
       "@type": "Person",
-      "@id": `${BASE_URL}${BASE_PATH}/#felipe-munoz`,
+      "@id": `${SITE_URL}/#felipe-munoz`,
       name: "Felipe Muñoz Zambrano",
       jobTitle: "Nutricionista Deportivo",
-      worksFor: { "@id": `${BASE_URL}${BASE_PATH}/#organization` },
+      worksFor: { "@id": `${SITE_URL}/#organization` },
       description:
         "Nutricionista deportivo titulado de la Universidad Mayor con más de 15 años de experiencia clínica.",
     },
     {
       "@type": "Physician",
-      "@id": `${BASE_URL}${BASE_PATH}/#barbara-plass`,
+      "@id": `${SITE_URL}/#barbara-plass`,
       name: "Dra. Bárbara Plass Villanueva",
       jobTitle: "Médico Cirujano · Nutrición Clínica",
-      worksFor: { "@id": `${BASE_URL}${BASE_PATH}/#organization` },
+      worksFor: { "@id": `${SITE_URL}/#organization` },
       description:
         "Médico Cirujano egresada con distinción máxima de la Universidad del Desarrollo, cursando Magíster en Nutrición Humana en INTA.",
     },

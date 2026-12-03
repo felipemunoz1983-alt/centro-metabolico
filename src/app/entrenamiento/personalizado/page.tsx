@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { RedirectTo } from "@/components/ui/RedirectTo";
 
-const BASE_PATH = "/centro-metabolico";
 
 /*
   El Entrenamiento Personalizado (1 a 1, $200.000 al mes) ya no se ofrece.
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   title: "Entrenamiento — Centro Metabólico",
   description:
     "El entrenamiento personalizado uno a uno ya no está disponible. Revisa las clases de Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional.",
-  alternates: { canonical: `${BASE_PATH}/entrenamiento/` },
+  alternates: { canonical: `/entrenamiento/` },
   robots: { index: false, follow: true },
 };
 

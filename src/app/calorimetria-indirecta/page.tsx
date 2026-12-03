@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { CalorimetriaClient } from "./CalorimetriaClient";
 
 const URL =
-  "https://felipemunoz1983-alt.github.io/centro-metabolico/calorimetria-indirecta/";
+  "https://www.metabolicpro.cl/calorimetria-indirecta/";
 
 export const metadata: Metadata = {
-  title: "Calorimetría Indirecta — Mide tu Gasto Energético | Centro Metabólico",
+  title: "Calorimetría Indirecta — Mide tu Gasto Energético",
   description:
     "Calorimetría indirecta en Ñuñoa, Santiago: mide tu gasto energético en reposo a partir del intercambio de oxígeno (O₂) y dióxido de carbono (CO₂). Deja de estimar tu metabolismo con fórmulas y mídelo con datos fisiológicos.",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "consumo de oxígeno",
   ],
   alternates: {
-    canonical: "/centro-metabolico/calorimetria-indirecta/",
+    canonical: "/calorimetria-indirecta/",
   },
   openGraph: {
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: URL,
     images: [
       {
-        url: "/centro-metabolico/energy.webp",
+        url: "/energy.webp",
         width: 1200,
         height: 630,
         alt: "Calorimetría Indirecta — Centro Metabólico",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "Calorimetría Indirecta — Centro Metabólico",
     description:
       "Deja de estimar. Mide tu metabolismo. Evaluación del gasto energético en reposo mediante calorimetría indirecta.",
-    images: ["/centro-metabolico/energy.webp"],
+    images: ["/energy.webp"],
   },
 };
 

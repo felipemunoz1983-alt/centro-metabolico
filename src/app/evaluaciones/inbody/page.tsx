@@ -1,8 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 
-const BASE_PATH = "/centro-metabolico";
-
 export const metadata: Metadata = {
   title: "InBody — Composición Corporal",
   description:
@@ -17,23 +15,23 @@ export const metadata: Metadata = {
     "Centro Metabólico",
   ],
   alternates: {
-    canonical: `${BASE_PATH}/evaluaciones/inbody/`,
+    canonical: `/evaluaciones/inbody/`,
   },
   openGraph: {
     type: "website",
     locale: "es_CL",
-    url: `${BASE_PATH}/evaluaciones/inbody/`,
+    url: `/evaluaciones/inbody/`,
     siteName: "Centro Metabólico",
     title: "InBody — Composición Corporal | Centro Metabólico",
     description:
       "Análisis InBody: masa muscular segmentaria, grasa corporal, agua intra y extracelular. Resultados en minutos.",
-    images: [{ url: `${BASE_PATH}/energy.webp`, width: 1200, height: 630, alt: "InBody — Centro Metabólico" }],
+    images: [{ url: `/energy.webp`, width: 1200, height: 630, alt: "InBody — Centro Metabólico" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "InBody — Composición Corporal | Centro Metabólico",
     description: "Análisis de bioimpedancia con resultados en minutos.",
-    images: [`${BASE_PATH}/energy.webp`],
+    images: [`/energy.webp`],
   },
 };
 

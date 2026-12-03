@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Recovery",
   description:
     "Recuperación activa: reducción de fatiga, regeneración muscular y optimización del rendimiento en Centro Metabólico.",
-  alternates: { canonical: "/centro-metabolico/recovery/presoterapia/" },
+  alternates: { canonical: "/recovery/presoterapia/" },
   robots: { index: false, follow: true },
 };
 

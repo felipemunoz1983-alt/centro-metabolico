@@ -6,16 +6,16 @@ export const metadata: Metadata = {
   description:
     "Recuperación activa guiada para reducir fatiga, acelerar regeneración y optimizar tu rendimiento. Protocolo científico en Centro Metabólico, Santiago.",
   alternates: {
-    canonical: "/centro-metabolico/recovery/",
+    canonical: "/recovery/",
   },
   openGraph: {
     title: "Recovery — Centro Metabólico",
     description:
       "Recuperación activa guiada para reducir fatiga, acelerar regeneración y optimizar tu rendimiento.",
-    url: "https://felipemunoz1983-alt.github.io/centro-metabolico/recovery/",
+    url: "https://www.metabolicpro.cl/recovery/",
     images: [
       {
-        url: "/centro-metabolico/energy.webp",
+        url: "/energy.webp",
         width: 1200,
         height: 630,
         alt: "Recovery — Centro Metabólico",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Recovery — Centro Metabólico",
     description:
       "Recuperación activa guiada para reducir fatiga, acelerar regeneración y optimizar tu rendimiento.",
-    images: ["/centro-metabolico/energy.webp"],
+    images: ["/energy.webp"],
   },
 };
 
