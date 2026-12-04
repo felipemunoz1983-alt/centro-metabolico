@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { RedirectTo } from "@/components/ui/RedirectTo";
 
-
 /*
   El Entrenamiento Personalizado (1 a 1, $200.000 al mes) ya no se ofrece.
   La ruta NO se borra: estaba enlazada desde la portada de entrenamiento y
@@ -12,7 +11,7 @@ import { RedirectTo } from "@/components/ui/RedirectTo";
   el enlace hacia el destino, igual que /evaluaciones/metabolica.
 */
 export const metadata: Metadata = {
-  title: "Entrenamiento — Centro Metabólico",
+  title: "Entrenamiento",
   description:
     "El entrenamiento personalizado uno a uno ya no está disponible. Revisa las clases de Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional.",
   alternates: { canonical: `/entrenamiento/` },
