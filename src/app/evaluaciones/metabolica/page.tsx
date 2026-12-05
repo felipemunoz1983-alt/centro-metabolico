@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { RedirectTo } from "@/components/ui/RedirectTo";
 
-const BASE_PATH = "/centro-metabolico";
+const BASE_PATH = "";
 
 export const metadata: Metadata = {
   title: "Evaluación Metabólica — Calorimetría Indirecta",

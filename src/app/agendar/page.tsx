@@ -5,16 +5,16 @@ export const metadata: Metadata = {
   description:
     "Agenda tu consulta médica, nutricional o evaluación metabólica en Centro Metabólico. Selecciona el servicio y el horario que mejor se adapte a ti.",
   alternates: {
-    canonical: "/centro-metabolico/agendar/",
+    canonical: "/agendar/",
   },
   openGraph: {
     title: "Agendar Consulta — Centro Metabólico",
     description:
       "Agenda tu consulta médica, nutricional o evaluación metabólica en Centro Metabólico.",
-    url: "https://felipemunoz1983-alt.github.io/centro-metabolico/agendar/",
+    url: "https://www.metabolicpro.cl/agendar/",
     images: [
       {
-        url: "/centro-metabolico/energy.webp",
+        url: "/energy.webp",
         width: 1200,
         height: 630,
         alt: "Agendar Consulta — Centro Metabólico",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: "Agendar Consulta — Centro Metabólico",
     description:
       "Agenda tu consulta médica, nutricional o evaluación metabólica.",
-    images: ["/centro-metabolico/energy.webp"],
+    images: ["/energy.webp"],
   },
 };
 

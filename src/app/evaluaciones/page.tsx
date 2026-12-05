@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 
-const BASE_PATH = "/centro-metabolico";
+const BASE_PATH = "";
 
 export const metadata: Metadata = {
   title: "Evaluaciones Metabólicas de Precisión",

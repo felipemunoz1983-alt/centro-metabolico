@@ -8,7 +8,7 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { Footer } from "@/components/sections/Footer";
 
-const BASE_PATH = "/centro-metabolico";
+const BASE_PATH = "";
 
 export const metadata: Metadata = {
   title: {

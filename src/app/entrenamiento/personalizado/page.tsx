@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { RedirectTo } from "@/components/ui/RedirectTo";
 
-const BASE_PATH = "/centro-metabolico";
+const BASE_PATH = "";
 
 /*
   El Entrenamiento Personalizado (1 a 1, $200.000 al mes) ya no se ofrece.

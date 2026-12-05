@@ -6,16 +6,16 @@ export const metadata: Metadata = {
   description:
     "Consulta Médica Integral y Consulta Nutricional personalizada en Centro Metabólico, Santiago. Evaluación metabólica basada en ciencia para tu transformación real.",
   alternates: {
-    canonical: "/centro-metabolico/asesoria/",
+    canonical: "/asesoria/",
   },
   openGraph: {
     title: "Asesoría Nutricional y Médica — Centro Metabólico",
     description:
       "Consulta Médica Integral y Consulta Nutricional personalizada. Descubre cuál es la más adecuada para ti.",
-    url: "https://felipemunoz1983-alt.github.io/centro-metabolico/asesoria/",
+    url: "https://www.metabolicpro.cl/asesoria/",
     images: [
       {
-        url: "/centro-metabolico/energy.webp",
+        url: "/energy.webp",
         width: 1200,
         height: 630,
         alt: "Asesoría Nutricional y Médica — Centro Metabólico",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Asesoría Nutricional y Médica — Centro Metabólico",
     description:
       "Consulta Médica Integral y Consulta Nutricional personalizada.",
-    images: ["/centro-metabolico/energy.webp"],
+    images: ["/energy.webp"],
   },
 };
 

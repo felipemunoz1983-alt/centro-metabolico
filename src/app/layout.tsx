@@ -5,8 +5,8 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { Navbar } from "@/components/sections/Navbar";
 import { AgendaModal } from "@/components/ui/AgendaModal";
 
-const BASE_URL = "https://felipemunoz1983-alt.github.io";
-const BASE_PATH = "/centro-metabolico";
+const BASE_URL = "https://www.metabolicpro.cl";
+const BASE_PATH = "";
 
 const geistSans = Geist({
   variable: "--font-sans",
