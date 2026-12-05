@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Redirect } from "./Redirect";
 
-const BASE_PATH = "/centro-metabolico";
+const BASE_PATH = "";
 
 export const metadata: Metadata = {
   title: "Consulta Médica y Nutricional",

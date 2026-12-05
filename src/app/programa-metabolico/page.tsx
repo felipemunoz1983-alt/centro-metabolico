@@ -6,16 +6,16 @@ export const metadata: Metadata = {
   description:
     "Plan Metabólico y Programa Metabólico Dinámico. Ciencia de precisión para transformar tu composición corporal y metabolismo en Centro Metabólico, Santiago.",
   alternates: {
-    canonical: "/centro-metabolico/programa-metabolico/",
+    canonical: "/programa-metabolico/",
   },
   openGraph: {
     title: "Programa Metabólico — Centro Metabólico",
     description:
       "Plan Metabólico y Programa Metabólico Dinámico. Ciencia de precisión para transformar tu composición corporal y metabolismo.",
-    url: "https://felipemunoz1983-alt.github.io/centro-metabolico/programa-metabolico/",
+    url: "https://www.metabolicpro.cl/programa-metabolico/",
     images: [
       {
-        url: "/centro-metabolico/evaluacion_metabolica.webp",
+        url: "/evaluacion_metabolica.webp",
         width: 1200,
         height: 630,
         alt: "Programa Metabólico — Centro Metabólico",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Programa Metabólico — Centro Metabólico",
     description:
       "Plan Metabólico y Programa Metabólico Dinámico. Ciencia de precisión para tu transformación.",
-    images: ["/centro-metabolico/evaluacion_metabolica.webp"],
+    images: ["/evaluacion_metabolica.webp"],
   },
 };
 
