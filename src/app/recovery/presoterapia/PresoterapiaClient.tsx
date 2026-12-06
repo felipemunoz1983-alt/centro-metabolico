@@ -129,12 +129,12 @@ export function PresoterapiaClient() {
                 {n}
               </span>
               <div className="w-7 h-0.5 mb-4 transition-all duration-300 group-hover:w-12" style={{ backgroundColor: ACCENT }} />
-              <h3
+              <h2
                 className="font-bold uppercase text-white mb-3 whitespace-pre-line"
                 style={{ fontFamily: "var(--font-reto)", fontSize: "clamp(1.1rem,2vw,1.4rem)", letterSpacing: "0.04em", lineHeight: 1.1 }}
               >
                 {t}
-              </h3>
+              </h2>
               <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>{b}</p>
             </motion.div>
           ))}
@@ -180,12 +180,12 @@ export function PresoterapiaClient() {
                   {n}
                 </span>
                 <div className="w-7 h-0.5 mb-3" style={{ backgroundColor: ACCENT }} />
-                <h3
+                <h2
                   className="font-bold uppercase text-white mb-2 whitespace-pre-line"
                   style={{ fontFamily: "var(--font-reto)", fontSize: "clamp(1rem,4vw,1.4rem)", letterSpacing: "0.04em", lineHeight: 1.1 }}
                 >
                   {t}
-                </h3>
+                </h2>
                 <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>{b}</p>
               </motion.div>
             ))}

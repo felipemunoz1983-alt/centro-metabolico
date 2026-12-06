@@ -141,11 +141,11 @@ const jsonLd = {
         "@type": "OfferCatalog",
         name: "Servicios Centro Metabólico",
         itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "MedicalProcedure", name: "Consulta Médica y Nutricional" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Entrenamiento" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Programa Metabólico" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Reto 21 Días" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Recovery" } },
+          { "@type": "Service", name: "Consulta Médica y Nutricional", url: `${SITE_URL}/asesoria/` },
+          { "@type": "Service", name: "Entrenamiento", url: `${SITE_URL}/entrenamiento/` },
+          { "@type": "Service", name: "Programa Metabólico", url: `${SITE_URL}/programa-metabolico/` },
+          { "@type": "Service", name: "Reto 21 Días", url: `${SITE_URL}/reto-21-dias/` },
+          { "@type": "Service", name: "Recovery", url: `${SITE_URL}/recovery/` },
         ],
       },
     },
@@ -155,17 +155,6 @@ const jsonLd = {
       url: `${SITE_URL}/`,
       name: "Centro Metabólico",
       publisher: { "@id": `${SITE_URL}/#organization` },
-      inLanguage: "es-CL",
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/#webpage`,
-      url: `${SITE_URL}/`,
-      name: "Centro Metabólico — Ciencia de Precisión para tu Metabolismo",
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      about: { "@id": `${SITE_URL}/#organization` },
-      description:
-        "Evaluaciones metabólicas avanzadas, nutrición de precisión y entrenamiento personalizado basado en evidencia científica.",
       inLanguage: "es-CL",
     },
     {
@@ -187,9 +176,10 @@ const jsonLd = {
         "Nutricionista deportivo titulado de la Universidad Mayor con más de 15 años de experiencia clínica.",
     },
     {
-      "@type": "Physician",
+      "@type": "Person",
       "@id": `${SITE_URL}/#barbara-plass`,
-      name: "Dra. Bárbara Plass Villanueva",
+      name: "Bárbara Plass Villanueva",
+      honorificPrefix: "Dra.",
       jobTitle: "Médico Cirujano · Nutrición Clínica",
       worksFor: { "@id": `${SITE_URL}/#organization` },
       description:

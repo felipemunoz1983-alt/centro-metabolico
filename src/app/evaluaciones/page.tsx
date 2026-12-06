@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const evaluaciones = [
   {
     title: "Evaluación Metabólica",
-    href: "/evaluaciones/metabolica",
+    href: "/calorimetria-indirecta",
     meta: "Calorimetría indirecta",
     desc: "Cuántas calorías quemas en reposo y tu mezcla de grasas y carbohidratos. La base para diseñar dietas que sí funcionan.",
   },

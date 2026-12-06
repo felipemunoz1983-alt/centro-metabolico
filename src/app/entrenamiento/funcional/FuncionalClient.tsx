@@ -114,9 +114,9 @@ export function FuncionalClient() {
             <span className="mb-5 rounded-full px-5 py-2 text-xs font-bold tracking-widest uppercase" style={{ backgroundColor: "rgba(0,174,239,0.2)", color: BRAND, border: "1px solid rgba(0,174,239,0.4)" }}>
               Funcional DINAFIT
             </span>
-            <h2 className="text-4xl sm:text-5xl leading-[1.0] text-white md:text-7xl lg:text-8xl" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.95), 0 4px 40px rgba(0,0,0,0.9)" }}>
+            <h1 className="text-4xl sm:text-5xl leading-[1.0] text-white md:text-7xl lg:text-8xl" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.95), 0 4px 40px rgba(0,0,0,0.9)" }}>
               Despierta tu<br /><span style={{ color: BRAND }}>potencial.</span>
-            </h2>
+            </h1>
             <p className="mt-6 max-w-[44ch] text-base leading-relaxed md:text-lg" style={{ color: "rgba(255,255,255,0.65)" }}>
               No es solo moverte. Es entrenarte de verdad.<br />Alta intensidad, guía real, resultados que se sienten en cada repetición.
             </p>

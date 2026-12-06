@@ -58,22 +58,8 @@ const jsonLd = {
       alternateName: "Medición del gasto energético en reposo",
       description:
         "Método no invasivo que utiliza el intercambio respiratorio de oxígeno (O₂) y dióxido de carbono (CO₂) para estimar el gasto energético en condiciones de reposo.",
-      usedToDiagnose: {
-        "@type": "MedicalCondition",
-        name: "Evaluación del gasto energético en reposo",
-      },
       url: URL,
-      provider: {
-        "@type": "MedicalBusiness",
-        name: "Centro Metabólico",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Suárez Mujica 950",
-          addressLocality: "Ñuñoa",
-          addressRegion: "Región Metropolitana",
-          addressCountry: "CL",
-        },
-      },
+      provider: { "@id": "https://www.metabolicpro.cl/#organization" },
     },
     {
       "@type": "FAQPage",

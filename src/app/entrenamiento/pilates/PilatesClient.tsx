@@ -106,9 +106,9 @@ export function PilatesClient() {
 
           <div ref={p1Ref} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none" style={{ opacity: 1, willChange: "opacity, transform" }}>
             <span className="mb-5 rounded-full px-6 py-2.5 text-lg md:text-2xl font-bold tracking-widest uppercase" style={{ backgroundColor: "rgba(236,72,153,0.32)", color: "#ffffff", border: "1px solid rgba(236,72,153,0.6)", textShadow: "0 2px 14px rgba(0,0,0,0.65)" }}>Pilates Reformer</span>
-            <h2 className="text-4xl sm:text-5xl leading-[1.0] text-white md:text-7xl lg:text-8xl" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.95), 0 4px 40px rgba(0,0,0,0.9)" }}>
+            <h1 className="text-4xl sm:text-5xl leading-[1.0] text-white md:text-7xl lg:text-8xl" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.95), 0 4px 40px rgba(0,0,0,0.9)" }}>
               Fuerza que nace<br /><span style={{ color: PILATES }}>del centro.</span>
-            </h2>
+            </h1>
             <p className="mt-6 max-w-[44ch] text-base leading-relaxed md:text-lg" style={{ color: "rgba(255,255,255,0.65)" }}>
               Control, core y postura.<br />Bajo impacto, alta exigencia.
             </p>

@@ -311,11 +311,11 @@ export function ProgramaMetabolicoClient() {
               style={{ backgroundColor: "rgba(0,174,239,0.18)", color: BRAND, border: "1px solid rgba(0,174,239,0.35)" }}>
               Programa Metabólico
             </span>
-            <h2 className="text-4xl leading-[1.05] text-white sm:text-5xl md:text-7xl lg:text-8xl"
+            <h1 className="text-4xl leading-[1.05] text-white sm:text-5xl md:text-7xl lg:text-8xl"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.95), 0 4px 40px rgba(0,0,0,0.9)" }}>
               Transforma tu cuerpo<br />
               <span style={{ color: BRAND }}>con ciencia real.</span>
-            </h2>
+            </h1>
           </motion.div>
 
           {/* ── Phase 2 ─────────────────────────────── */}
