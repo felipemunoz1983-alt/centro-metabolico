@@ -50,6 +50,7 @@ const team = [
     ],
     tags: ["Nutrición Clínica", "Nutrición Deportiva", "Composición Corporal", "Control de Peso", "Metabolismo Basal"],
     cta: "Agendar consulta con Valeska",
+    agendaUrl: "https://agenda.metabolicpro.cl/reservar?servicio=Consulta%20Nutricional&pro=Valeska%20Vidal",
   },
   {
     id: "felipe",
@@ -92,6 +93,7 @@ const team = [
     ],
     tags: ["Nutrición Deportiva", "Pérdida de Grasa", "Rendimiento Atlético", "Hipertrofia", "Metabolismo", "Telemedicina"],
     cta: "Agendar consulta con Felipe",
+    agendaUrl: "https://agenda.metabolicpro.cl/reservar?servicio=Consulta%20Nutricional&pro=Felipe%20Mu%C3%B1oz%20Zambrano",
   },
   {
     id: "barbara",
@@ -134,6 +136,7 @@ const team = [
     ],
     tags: ["Medicina Metabólica", "Nutrición Clínica", "Nutrición Deportiva", "Obesidad", "Cirugía Bariátrica", "Personal Training"],
     cta: "Agendar consulta con Bárbara",
+    agendaUrl: "https://agenda.metabolicpro.cl/reservar?servicio=Consulta%20M%C3%A9dica%20Integral",
   },
 ];
 
@@ -240,7 +243,7 @@ function CurriculumColumn({ member }: { member: typeof team[0] }) {
 
       {/* CTA */}
       <motion.a
-        href="#contacto"
+        href={member.agendaUrl}
         className="inline-flex w-fit items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold text-white"
         style={{ backgroundColor: "var(--brand)" }}
         whileHover={{ scale: 1.02, boxShadow: "0 8px 30px rgba(0,174,239,0.35)" }}
@@ -282,7 +285,7 @@ function PhotoColumn({ member }: { member: typeof team[0] }) {
               alt={`${member.name} — ${member.role}`}
               fill
               className="object-cover object-top"
-              priority
+              sizes="(min-width: 1024px) 400px, 90vw"
             />
           </div>
 
