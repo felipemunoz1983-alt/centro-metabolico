@@ -7,6 +7,21 @@ const INSTAGRAM = "https://www.instagram.com/centrometabolicpro/";
 
 const navLinks = ["Servicios", "Metodología", "Equipo", "Testimonios", "Contacto"];
 
+// Enlaces de texto a cada servicio: el submenú del header solo existe tras un clic,
+// así que estas son las rutas por las que Google llega a evaluaciones y recovery.
+const serviceLinks = [
+  { label: "Evaluaciones", href: "/evaluaciones/" },
+  { label: "Calorimetría indirecta", href: "/calorimetria-indirecta/" },
+  { label: "VO2max", href: "/evaluaciones/vo2max/" },
+  { label: "InBody", href: "/evaluaciones/inbody/" },
+  { label: "Consulta médica y nutricional", href: "/asesoria/" },
+  { label: "Programa Metabólico", href: "/programa-metabolico/" },
+  { label: "Reto 21 Días", href: "/reto-21-dias/" },
+  { label: "Entrenamiento", href: "/entrenamiento/" },
+  { label: "Recovery", href: "/recovery/" },
+  { label: "Presoterapia", href: "/recovery/presoterapia/" },
+];
+
 export function Footer() {
   return (
     <footer
@@ -59,6 +74,18 @@ export function Footer() {
             ))}
           </nav>
         </div>
+
+        <nav
+          aria-label="Servicios"
+          className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t pt-6 text-sm text-sky-200/60"
+          style={{ borderColor: "rgba(0,174,239,0.12)" }}
+        >
+          {serviceLinks.map((s) => (
+            <a key={s.href} href={s.href} className="transition-colors hover:text-sky-300">
+              {s.label}
+            </a>
+          ))}
+        </nav>
 
         <p className="mt-8 text-xs text-sky-200/45">
           © {new Date().getFullYear()} Centro Metabólico · Ñuñoa, Santiago de Chile.
