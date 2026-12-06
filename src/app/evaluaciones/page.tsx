@@ -1,8 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 
-const BASE_PATH = "";
-
 export const metadata: Metadata = {
   title: "Evaluaciones Metabólicas de Precisión",
   description:
@@ -17,23 +15,23 @@ export const metadata: Metadata = {
     "Santiago",
   ],
   alternates: {
-    canonical: `${BASE_PATH}/evaluaciones/`,
+    canonical: `/evaluaciones/`,
   },
   openGraph: {
     type: "website",
     locale: "es_CL",
-    url: `${BASE_PATH}/evaluaciones/`,
+    url: `/evaluaciones/`,
     siteName: "Centro Metabólico",
     title: "Evaluaciones Metabólicas — Centro Metabólico",
     description:
       "Mediciones de precisión: VO₂ max, metabolismo basal, umbral anaeróbico y composición corporal.",
-    images: [{ url: `${BASE_PATH}/evaluacion_metabolica.webp`, width: 1200, height: 630, alt: "Evaluaciones Metabólicas — Centro Metabólico" }],
+    images: [{ url: `/evaluacion_metabolica.webp`, width: 1200, height: 630, alt: "Evaluaciones Metabólicas — Centro Metabólico" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Evaluaciones Metabólicas — Centro Metabólico",
     description: "Mediciones de precisión basadas en evidencia.",
-    images: [`${BASE_PATH}/evaluacion_metabolica.webp`],
+    images: [`/evaluacion_metabolica.webp`],
   },
 };
 

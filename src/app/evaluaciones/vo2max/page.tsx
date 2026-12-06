@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Vo2maxClient } from "./Vo2maxClient";
 
 export const metadata: Metadata = {
-  title: "VO2max — Capacidad Aeróbica | Centro Metabólico",
+  title: "VO2max — Capacidad Aeróbica",
   description:
     "Prueba de VO2max con análisis directo de gases: conoce tu máximo uso de grasa (FATmax), tu gasto calórico real a cada intensidad y obtén un plan de entrenamiento personalizado según tus objetivos.",
   alternates: {

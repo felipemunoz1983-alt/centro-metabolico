@@ -5,7 +5,7 @@ const URL =
   "https://www.metabolicpro.cl/calorimetria-indirecta/";
 
 export const metadata: Metadata = {
-  title: "Calorimetría Indirecta — Mide tu Gasto Energético | Centro Metabólico",
+  title: "Calorimetría Indirecta — Mide tu Gasto Energético",
   description:
     "Calorimetría indirecta en Ñuñoa, Santiago: mide tu gasto energético en reposo a partir del intercambio de oxígeno (O₂) y dióxido de carbono (CO₂). Deja de estimar tu metabolismo con fórmulas y mídelo con datos fisiológicos.",
   keywords: [
