@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pilates Reformer — inicio 4 de enero (historia 9:16)</title>
+<!--
+  Variante B de la campana de horarios: solo Pilates Reformer, con foto propia.
+  Regenerar: desde la raiz del repo  python -m http.server 8080  y abrir
+  http://localhost:8080/marketing/horarios/pilates-inicio.html  (captura 1080x1920).
+  La foto sale de ../../public (la misma del sitio).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: "Montserrat", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .story { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .velo { position: absolute; inset: 0; background: linear-gradient(to top,
+      rgba(0,0,0,.94) 0%, rgba(0,0,0,.86) 36%, rgba(0,0,0,.40) 62%, rgba(0,0,0,.25) 80%, rgba(0,0,0,.55) 100%); }
+  .tinte { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .30;
+           background: linear-gradient(135deg, #831843 0%, #EC4899 100%); }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 250px; padding: 0 70px; text-align: center;
+            display: flex; flex-direction: column; align-items: center; }
+  .badge { display: inline-block; border-radius: 999px; padding: 14px 30px; background: #EC4899;
+           font-size: 25px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+  h1 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 168px; line-height: .86; margin-top: 26px; }
+  h1 span { color: #F9A8D4; }
+  .sub { font-size: 34px; font-weight: 700; line-height: 1.3; margin-top: 22px; color: rgba(255,255,255,.92); }
+  .sub b { color: #F9A8D4; }
+  .chips { display: flex; flex-direction: column; gap: 12px; margin-top: 34px; width: 100%; }
+  .chip { display: flex; justify-content: space-between; border: 2px solid rgba(236,72,153,.55); background: rgba(0,0,0,.45);
+          border-radius: 18px; padding: 16px 26px; font-size: 28px; font-weight: 700; }
+  .chip span:last-child { font-weight: 800; color: #F9A8D4; }
+  .cta { margin-top: 34px; width: 100%; background: #EC4899; border-radius: 28px; padding: 28px 20px; }
+  .cta b { display: block; font-size: 42px; font-weight: 800; }
+  .cta span { display: block; font-size: 27px; font-weight: 700; margin-top: 4px; opacity: .95; }
+</style>
+</head>
+<body>
+<div class="story">
+  <img class="foto" src="../../public/pilates-card.webp" alt="">
+  <div class="tinte"></div>
+  <div class="velo"></div>
+  <div class="bottom">
+    <span class="badge">Nuevo · Pilates Reformer</span>
+    <h1>Parte el lunes<br><span>4 de enero</span></h1>
+    <p class="sub">Solo <b>5 camas por clase</b>: el profe te corrige a ti, no a una sala llena. Las reservas ya están abiertas.</p>
+    <div class="chips">
+      <div class="chip"><span>Mañanas · Lun a Vie</span><span>07:30 a 10:30</span></div>
+      <div class="chip"><span>Tardes · Lun a Jue</span><span>18:00 a 20:00</span></div>
+      <div class="chip"><span>Sábado y domingo</span><span>09:00 a 11:00</span></div>
+    </div>
+    <div class="cta"><b>Reserva tu cama</b><span>agenda.metabolicpro.cl</span></div>
+  </div>
+</div>
+</body>
+</html>
