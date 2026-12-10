@@ -149,6 +149,28 @@ const cards = [
       "Coordinación, reacción y un gasto energético alto en poco tiempo",
     ],
   },
+  {
+    // Lanzamiento: sin horarios ni valores confirmados todavía (ver la página).
+    // Sin foto propia: el degradado de marca, no la foto de adultos de Boxeo.
+    id: "boxeo-kids",
+    waLabel: "Boxeo Kids",
+    badge: "BOXEO KIDS",
+    name: "Boxeo\nKids",
+    tagline: "Técnica · Coordinación · Confianza",
+    image: "",
+    href: "/entrenamiento/boxeo-kids",
+    schedule: [{ d: "Horarios", h: "por confirmar" }],
+    gradient: "linear-gradient(135deg, #450A0A 0%, #DC2626 55%, #F59E0B 100%)",
+    color: "#F59E0B",
+    planLabel: "Inscripciones abiertas",
+    sessions: "",
+    price: "",
+    bullets: [
+      "Boxeo para niños y niñas en grupos reducidos",
+      "Profesor presente durante toda la clase",
+      "Técnica real, al saco y a manoplas, dentro de juegos y circuitos",
+    ],
+  },
 ];
 
 /* ── Tarjeta con parallax independiente ─────────────────────────── */
@@ -178,15 +200,18 @@ function TrainingCard({ card, index }: { card: Card; index: number }) {
     >
       {/* ── Background image with parallax ── */}
       <motion.div className="absolute inset-0" style={{ y, scale: 1.08 }}>
-        <Image
-          src={card.image}
-          alt={card.name}
-          fill
-          className="object-cover"
-          style={{ objectPosition: card.focusPoint ?? "center center" }}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          onError={() => {}}
-        />
+        {/* Sin foto (p. ej. Boxeo Kids en lanzamiento): solo el degradado. */}
+        {card.image && (
+          <Image
+            src={card.image}
+            alt={card.name}
+            fill
+            className="object-cover"
+            style={{ objectPosition: card.focusPoint ?? "center center" }}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            onError={() => {}}
+          />
+        )}
         {/* Gradient fallback always under the image */}
         <div className="absolute inset-0" style={{ background: card.gradient, zIndex: -1 }} />
       </motion.div>
@@ -227,7 +252,7 @@ function TrainingCard({ card, index }: { card: Card; index: number }) {
 
         {/* Créditos (el precio real vive en las tarjetas de créditos) */}
         <p className="mb-6 text-sm font-semibold uppercase tracking-widest" style={{ color: card.color, textShadow: "0 1px 10px rgba(0,0,0,0.65)" }}>
-          Incluido en tu plan
+          {card.planLabel ?? "Incluido en tu plan"}
         </p>
 
         {/* Expand */}
