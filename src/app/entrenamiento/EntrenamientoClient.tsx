@@ -150,8 +150,8 @@ const cards = [
     ],
   },
   {
-    // Lanzamiento: sin horarios ni valores confirmados todavía (ver la página).
-    // Sin foto propia: el degradado de marca, no la foto de adultos de Boxeo.
+    // Plan propio ($15.000 / 8 clases al mes por niño), no los planes de adultos.
+    // Sin foto propia todavía: el degradado de marca, no la foto de adultos.
     id: "boxeo-kids",
     waLabel: "Boxeo Kids",
     badge: "BOXEO KIDS",
@@ -159,12 +159,12 @@ const cards = [
     tagline: "Técnica · Coordinación · Confianza",
     image: "",
     href: "/entrenamiento/boxeo-kids",
-    schedule: [{ d: "Horarios", h: "por confirmar" }],
+    schedule: [{ d: "Mar y Jue", h: "18:00" }],
     gradient: "linear-gradient(135deg, #450A0A 0%, #DC2626 55%, #F59E0B 100%)",
     color: "#F59E0B",
-    planLabel: "Inscripciones abiertas",
-    sessions: "",
-    price: "",
+    planLabel: "$15.000 al mes · 8 clases",
+    sessions: "8 clases / mes",
+    price: "$15.000",
     bullets: [
       "Boxeo para niños y niñas en grupos reducidos",
       "Profesor presente durante toda la clase",
@@ -321,6 +321,8 @@ const PROG: Record<string, string> = {
   Fuerza: "#F97316",
   "Híbrido": "#7C3AED",
   Boxeo: "#DC2626",
+  // Ámbar oscuro: el texto blanco de la pastilla se lee (el ámbar claro no).
+  "Boxeo Kids": "#B45309",
 };
 const ROWS: { time: string; cells: Record<string, string[]> }[] = [
   { time: "07:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Vie: ["Pilates"] } },
@@ -332,7 +334,7 @@ const ROWS: { time: string; cells: Record<string, string[]> }[] = [
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"] } },
   { time: "11:00", cells: { Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
-  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Pilates", "Boxeo"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Boxeo"] } },
+  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Pilates", "Boxeo", "Boxeo Kids"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Boxeo", "Boxeo Kids"] } },
   { time: "19:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Híbrido"] } },
   { time: "20:00", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"] } },
 ];

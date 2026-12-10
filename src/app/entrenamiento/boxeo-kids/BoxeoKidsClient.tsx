@@ -6,22 +6,28 @@ import { StickyAgendar } from "@/components/ui/StickyAgendar";
 import { WHATSAPP } from "@/lib/contacto";
 
 /*
-  Boxeo Kids — página de lanzamiento (inscripciones abiertas).
+  Boxeo Kids — inscripciones abiertas.
 
-  Todavía NO hay horarios, edades ni valores confirmados: la página no los
-  inventa. Lo que falta se resuelve por WhatsApp, con el mensaje ya escrito
-  para el apoderado. Cuando estén los datos:
-    · HORARIOS / EDADES / VALOR abajo, y el bloque "Horarios y valores".
-    · La tarjeta de /entrenamiento (cards → id "boxeo-kids") y la parrilla.
-    · Foto: hoy no hay una de niños; se usa el degradado de marca, no la de
-      adultos de Boxeo Funcional, para no mostrar algo que no es.
+  Confirmado: martes y jueves 18:00 · $15.000 al mes por niño, 8 clases.
+  Plan propio (no son los planes de adultos), así que la inscripción va por
+  WhatsApp con el mensaje del apoderado ya escrito.
+
+  Pendiente: rango de edad (se responde por WhatsApp) y fotos de niños; hoy
+  se usa el degradado de marca, no la foto de adultos de Boxeo Funcional,
+  para no mostrar algo que no es. Si cambian horario o valor: HORARIO / VALOR
+  abajo, la tarjeta de /entrenamiento (id "boxeo-kids") y la parrilla.
 */
 
 const ROJO = "#DC2626";
 const AMBAR = "#F59E0B";
 
+const HORARIO = "Martes y jueves · 18:00";
+const VALOR = "$15.000";
+const CLASES_MES = 8;
+const POR_CLASE = "$1.875";
+
 const AGENDA_URL = `${WHATSAPP}?text=${encodeURIComponent(
-  "Hola, quiero inscribir a mi hijo/a en Boxeo Kids. ¿Me cuentas horarios, edades y valores?",
+  "Hola, quiero inscribir a mi hijo/a en Boxeo Kids (martes y jueves 18:00). ¿Me cuentas cómo reservar el cupo?",
 )}`;
 
 const QUE_TRABAJAN = [
@@ -86,6 +92,9 @@ export function BoxeoKidsClient() {
           </h1>
           <p className="mx-auto mt-6 max-w-[46ch] text-base leading-relaxed text-white/70 md:text-lg">
             Técnica de boxeo, coordinación y confianza en grupos reducidos, con un profesor en cada clase.
+          </p>
+          <p className="mt-5 text-base font-semibold text-white">
+            {HORARIO} · <span style={{ color: AMBAR }}>{VALOR} al mes</span>
           </p>
           <a
             href={AGENDA_URL}
@@ -174,10 +183,29 @@ export function BoxeoKidsClient() {
             className="text-4xl md:text-5xl"
             style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: 1.1 }}
           >
-            Estamos armando<br />los grupos.
+            Dos veces<br />por semana.
           </h2>
-          <p className="mx-auto mt-5 max-w-[48ch] text-base leading-relaxed text-white/75">
-            Escríbenos por WhatsApp y te contamos horarios, edades y valores. Así reservas el cupo de tu hijo o hija antes de que se llenen.
+
+          <div className="mx-auto mt-8 grid max-w-md gap-3 text-left sm:grid-cols-2">
+            <div className="rounded-2xl p-5" style={{ backgroundColor: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.12)" }}>
+              <p className="text-xs font-bold uppercase tracking-widest text-white/55">Horario</p>
+              <p className="mt-2 text-xl font-bold text-white">Martes y jueves</p>
+              <p className="text-3xl font-extrabold" style={{ color: AMBAR }}>18:00</p>
+            </div>
+            <div className="rounded-2xl p-5" style={{ backgroundColor: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.12)" }}>
+              <p className="text-xs font-bold uppercase tracking-widest text-white/55">Valor por niño</p>
+              <p className="mt-2 text-3xl font-extrabold" style={{ color: AMBAR }}>
+                {VALOR}
+                <span className="ml-1 text-sm font-semibold text-white/60">/mes</span>
+              </p>
+              <p className="mt-1 text-sm text-white/75">
+                {CLASES_MES} clases al mes · {POR_CLASE} por clase
+              </p>
+            </div>
+          </div>
+
+          <p className="mx-auto mt-6 max-w-[48ch] text-base leading-relaxed text-white/75">
+            Cupos limitados. Escríbenos por WhatsApp para reservar el cupo de tu hijo o hija; ahí te contamos también las edades del grupo.
           </p>
           <a
             href={AGENDA_URL}
