@@ -41,6 +41,11 @@
       "permanent": true
     },
     {
+      "source": "/entrenamiento/boxeo/",
+      "destination": "/entrenamiento/",
+      "permanent": true
+    },
+    {
       "source": "/entrenamiento/boxeo/:path*",
       "destination": "/entrenamiento/",
       "permanent": true
