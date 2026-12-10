@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Horarios de clases — historia 9:16</title>
+<!--
+  Historia de Instagram 1080x1920 con la parrilla semanal de clases (diciembre 2026).
+  Los horarios salen de class_schedules activos en la agenda (mismos que la web).
+  Regenerar: desde la raiz del repo  python -m http.server 8080  y abrir
+  http://localhost:8080/marketing/horarios/horarios.html  (captura 1080x1920).
+  Zonas seguras: arriba ~220 px (avatar de IG) y abajo ~220 px (caja de respuesta) sin texto clave.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05141c; }
+  body { font-family: "Montserrat", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .story {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background:
+      radial-gradient(900px 600px at 85% 8%, rgba(0,174,239,.28), transparent 60%),
+      radial-gradient(800px 700px at 10% 95%, rgba(236,72,153,.22), transparent 60%),
+      linear-gradient(180deg, #06202c 0%, #05141c 100%);
+    padding: 230px 56px 0;
+  }
+  .kicker { font-size: 26px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; color: #00AEEF; }
+  h1 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 150px; line-height: .9; margin-top: 10px; }
+  h1 span { color: #00AEEF; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+  .card { background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.10); border-radius: 30px; padding: 26px 22px 20px; }
+  .card.pilates { border-color: #EC4899; background: linear-gradient(180deg, rgba(236,72,153,.20), rgba(236,72,153,.06)); }
+
+  .disc { display: flex; align-items: center; gap: 12px; margin: 14px 0 8px; }
+  .disc:first-child { margin-top: 0; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  .disc b { font-size: 29px; font-weight: 800; letter-spacing: .02em; }
+  .disc small { font-size: 19px; font-weight: 700; color: rgba(255,255,255,.65); margin-left: auto; }
+
+  .row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+  .t { font-family: "Bebas Neue", sans-serif; font-size: 38px; width: 88px; flex: none; letter-spacing: .02em; }
+  .days { display: flex; gap: 4px; }
+  .d { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+       font-size: 19px; font-weight: 800; color: rgba(255,255,255,.22); background: rgba(255,255,255,.05); }
+  .d.on { color: #05141c; }
+
+  .nuevo { display: inline-block; background: #EC4899; color: #fff; font-size: 20px; font-weight: 800;
+           letter-spacing: .2em; text-transform: uppercase; padding: 8px 18px; border-radius: 999px; }
+  .pil-title { font-family: "Bebas Neue", sans-serif; font-size: 66px; line-height: .95; margin: 14px 0 4px; }
+  .pil-sub { font-size: 25px; font-weight: 800; color: #F9A8D4; line-height: 1.2; margin-bottom: 14px; }
+  .pil-sub span { color: #fff; }
+
+  .cta {
+    position: absolute; left: 56px; right: 56px; bottom: 250px;
+    background: #00AEEF; color: #04202b; border-radius: 28px; padding: 28px 30px; text-align: center;
+  }
+  .cta b { display: block; font-size: 40px; font-weight: 800; }
+  .cta span { display: block; font-size: 27px; font-weight: 700; margin-top: 6px; }
+  .pie { position: absolute; left: 0; right: 0; bottom: 200px; text-align: center; font-size: 22px; font-weight: 600; color: rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+<div class="story">
+  <div class="kicker">Centro Metabólico · Diciembre</div>
+  <h1>Horarios <span>de clases</span></h1>
+
+  <div class="cols">
+    <div class="card" id="entrenamiento"></div>
+    <div class="card pilates" id="pilates">
+      <span class="nuevo">Nuevo</span>
+      <div class="pil-title">Pilates Reformer</div>
+      <div class="pil-sub">Comienza a fines de diciembre<br><span>Solo 5 camas por clase</span></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <b>Reserva tu cupo</b>
+    <span>agenda.metabolicpro.cl</span>
+  </div>
+  <p class="pie">WhatsApp +56 9 9137 7915</p>
+</div>
+<script>
+const L = ["L","M","M","J","V","S","D"]; // Lun..Dom
+const D = { Lun:0, Mar:1, "Mié":2, Jue:3, Vie:4, "Sáb":5, Dom:6 };
+const ENT = [
+  { n: "Fuerza", c: "#F97316", h: [
+    ["08:00", "Lun Mar Mié Vie"], ["10:00", "Dom"], ["11:00", "Dom"], ["12:30", "Mié"],
+    ["18:00", "Lun Mar Mié Jue"], ["19:00", "Lun Mar Mié Jue"] ] },
+  { n: "Funcional", c: "#00AEEF", h: [ ["10:00", "Sáb"], ["18:00", "Lun Mié"], ["19:00", "Lun Mié"] ] },
+  { n: "Híbrido", c: "#A78BFA", h: [ ["19:00", "Mar Jue"] ] },
+  { n: "Boxeo Kids", c: "#F59E0B", nota: "desde 12 años", h: [ ["18:00", "Mar Jue"] ] },
+];
+const PIL = { n: "Pilates", c: "#EC4899", h: [
+  ["07:30", "Lun Mar Mié Vie"], ["08:30", "Lun Mar Mié Jue Vie"], ["09:00", "Sáb Dom"],
+  ["09:30", "Lun Mar Mié Jue Vie"], ["10:00", "Sáb Dom"], ["10:30", "Lun Mar Mié"], ["11:00", "Dom"],
+  ["18:00", "Lun Mar Mié"], ["19:00", "Lun Mar Mié"], ["20:00", "Lun Mar Mié Jue"] ] };
+
+function filas(g) {
+  return g.h.map(([t, dias]) => {
+    const on = new Set(dias.split(" ").map(x => D[x]));
+    return `<div class="row"><div class="t">${t}</div><div class="days">${
+      L.map((l, i) => `<div class="d${on.has(i) ? " on" : ""}" style="${on.has(i) ? `background:${g.c}` : ""}">${l}</div>`).join("")
+    }</div></div>`;
+  }).join("");
+}
+document.getElementById("entrenamiento").innerHTML = ENT.map(g =>
+  `<div class="disc"><span class="dot" style="background:${g.c}"></span><b>${g.n}</b>${g.nota ? `<small>${g.nota}</small>` : ""}</div>${filas(g)}`
+).join("");
+document.getElementById("pilates").insertAdjacentHTML("beforeend", filas(PIL));
+</script>
+</body>
+</html>
