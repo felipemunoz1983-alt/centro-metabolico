@@ -13,7 +13,7 @@ import { WHATSAPP } from "@/lib/contacto";
   WhatsApp con el mensaje del apoderado ya escrito.
 
   Pendiente: rango de edad (se responde por WhatsApp) y fotos de niños; hoy
-  se usa el degradado de marca, no la foto de adultos de Boxeo Funcional,
+  se usa el degradado de marca, no una foto de adultos,
   para no mostrar algo que no es. Si cambian horario o valor: HORARIO / VALOR
   abajo, la tarjeta de /entrenamiento (id "boxeo-kids") y la parrilla.
 */
@@ -217,9 +217,9 @@ export function BoxeoKidsClient() {
             Reservar cupo por WhatsApp →
           </a>
           <p className="mt-6 text-sm text-white/55">
-            ¿Buscas boxeo para adultos?{" "}
-            <Link href="/entrenamiento/boxeo/" className="font-semibold underline underline-offset-2" style={{ color: ROJO }}>
-              Conoce Boxeo Funcional →
+            ¿Buscas entrenamiento para adultos?{" "}
+            <Link href="/entrenamiento/" className="font-semibold underline underline-offset-2" style={{ color: ROJO }}>
+              Conoce todas las clases →
             </Link>
           </p>
         </motion.div>

@@ -4,14 +4,14 @@ import { EntrenamientoClient } from "./EntrenamientoClient";
 export const metadata: Metadata = {
   title: "Entrenamiento",
   description:
-    "Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional. Clases en grupos reducidos con tecnología de precisión en Centro Metabólico, Santiago.",
+    "Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Kids. Clases en grupos reducidos con tecnología de precisión en Centro Metabólico, Santiago.",
   alternates: {
     canonical: "/entrenamiento/",
   },
   openGraph: {
     title: "Entrenamiento — Centro Metabólico",
     description:
-      "Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional. Clases en grupos reducidos con tecnología de precisión.",
+      "Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Kids. Clases en grupos reducidos con tecnología de precisión.",
     url: "https://www.metabolicpro.cl/entrenamiento/",
     images: [
       {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Entrenamiento — Centro Metabólico",
     description:
-      "Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional. Clases en grupos reducidos.",
+      "Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Kids. Clases en grupos reducidos.",
     images: ["/entrenamiento_funcional2.webp"],
   },
 };

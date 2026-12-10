@@ -127,29 +127,6 @@ const cards = [
     ],
   },
   {
-    id: "boxeo",
-    waLabel: "Boxeo Funcional",
-    badge: "BOXEO FUNCIONAL",
-    name: "Boxeo\nFuncional",
-    tagline: "Técnica · Reacción · Descarga",
-    image: `${BP}/boxeo.webp`,
-    focusPoint: "50% 50%",
-    href: "/entrenamiento/boxeo",
-    schedule: [
-      { d: "Mar y Jue", h: "18:00" },
-    ],
-    gradient: "linear-gradient(135deg, #450A0A 0%, #DC2626 100%)",
-    color: "#DC2626",
-    sessions: "4 clases / mes",
-    price: "Desde $40.500",
-    bullets: [
-      "Técnica real: guardia, jab, cross, hook, uppercut y trabajo de pies",
-      "Saco y manoplas dentro de circuitos de alta intensidad",
-      "Sin sparring ni contacto — nadie recibe golpes",
-      "Coordinación, reacción y un gasto energético alto en poco tiempo",
-    ],
-  },
-  {
     // Plan propio ($15.000 / 8 clases al mes por niño), no los planes de adultos.
     // Sin foto propia todavía: el degradado de marca, no la foto de adultos.
     id: "boxeo-kids",
@@ -320,7 +297,6 @@ const PROG: Record<string, string> = {
   Funcional: "#00AEEF",
   Fuerza: "#F97316",
   "Híbrido": "#7C3AED",
-  Boxeo: "#DC2626",
   // Ámbar oscuro: el texto blanco de la pastilla se lee (el ámbar claro no).
   "Boxeo Kids": "#B45309",
 };
@@ -334,7 +310,7 @@ const ROWS: { time: string; cells: Record<string, string[]> }[] = [
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"] } },
   { time: "11:00", cells: { Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
-  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Pilates", "Boxeo", "Boxeo Kids"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Boxeo", "Boxeo Kids"] } },
+  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Pilates", "Boxeo Kids"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Boxeo Kids"] } },
   { time: "19:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Híbrido"] } },
   { time: "20:00", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"] } },
 ];
@@ -348,7 +324,6 @@ const ROWS: { time: string; cells: Record<string, string[]> }[] = [
  */
 const ETIQUETA: Record<string, string> = {
   Pilates: "Pilates Reformer",
-  Boxeo: "Boxeo Funcional",
   "Híbrido": "Entrenamiento Híbrido",
 };
 const etiqueta = (p: string) => ETIQUETA[p] ?? p;
@@ -429,7 +404,6 @@ const DISCIPLINAS: { name: string; color: string }[] = [
   { name: "Fuerza", color: "#F97316" },
   { name: "Funcional", color: "#00AEEF" },
   { name: "Entrenamiento Híbrido", color: "#7C3AED" },
-  { name: "Boxeo Funcional", color: "#DC2626" },
 ];
 
 const PILARES = [

@@ -31,7 +31,7 @@ const services = [
     number: "02",
     title: "Entrenamiento",
     description:
-      "Clases en grupos reducidos —Fuerza, Funcional, Pilates Reformer, Híbrido, Boxeo y Boxeo Kids— diseñadas según tu perfil metabólico y tus metas, con un profesor en cada sesión.",
+      "Clases en grupos reducidos —Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Kids— diseñadas según tu perfil metabólico y tus metas, con un profesor en cada sesión.",
     href: "/entrenamiento",
   },
   {

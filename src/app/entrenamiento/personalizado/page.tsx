@@ -13,7 +13,7 @@ import { RedirectTo } from "@/components/ui/RedirectTo";
 export const metadata: Metadata = {
   title: "Entrenamiento",
   description:
-    "El entrenamiento personalizado uno a uno ya no está disponible. Revisa las clases de Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Funcional.",
+    "El entrenamiento personalizado uno a uno ya no está disponible. Revisa las clases de Fuerza, Funcional, Pilates Reformer, Híbrido y Boxeo Kids.",
   alternates: { canonical: `/entrenamiento/` },
   robots: { index: false, follow: true },
 };

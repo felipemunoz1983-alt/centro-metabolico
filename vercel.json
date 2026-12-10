@@ -1,12 +1,54 @@
 {
   "redirects": [
-    { "source": "/evaluaciones/metabolica/:path*", "destination": "/calorimetria-indirecta/", "permanent": true },
-    { "source": "/evaluaciones/metabolica", "destination": "/calorimetria-indirecta/", "permanent": true },
-    { "source": "/consulta-medica/:path*", "destination": "/asesoria/#medica", "permanent": true },
-    { "source": "/consulta-medica", "destination": "/asesoria/#medica", "permanent": true },
-    { "source": "/entrenamiento/recovery/:path*", "destination": "/recovery/presoterapia/", "permanent": true },
-    { "source": "/entrenamiento/recovery", "destination": "/recovery/presoterapia/", "permanent": true },
-    { "source": "/entrenamiento/personalizado/:path*", "destination": "/entrenamiento/", "permanent": true },
-    { "source": "/entrenamiento/personalizado", "destination": "/entrenamiento/", "permanent": true }
+    {
+      "source": "/evaluaciones/metabolica/:path*",
+      "destination": "/calorimetria-indirecta/",
+      "permanent": true
+    },
+    {
+      "source": "/evaluaciones/metabolica",
+      "destination": "/calorimetria-indirecta/",
+      "permanent": true
+    },
+    {
+      "source": "/consulta-medica/:path*",
+      "destination": "/asesoria/#medica",
+      "permanent": true
+    },
+    {
+      "source": "/consulta-medica",
+      "destination": "/asesoria/#medica",
+      "permanent": true
+    },
+    {
+      "source": "/entrenamiento/recovery/:path*",
+      "destination": "/recovery/presoterapia/",
+      "permanent": true
+    },
+    {
+      "source": "/entrenamiento/recovery",
+      "destination": "/recovery/presoterapia/",
+      "permanent": true
+    },
+    {
+      "source": "/entrenamiento/personalizado/:path*",
+      "destination": "/entrenamiento/",
+      "permanent": true
+    },
+    {
+      "source": "/entrenamiento/personalizado",
+      "destination": "/entrenamiento/",
+      "permanent": true
+    },
+    {
+      "source": "/entrenamiento/boxeo/:path*",
+      "destination": "/entrenamiento/",
+      "permanent": true
+    },
+    {
+      "source": "/entrenamiento/boxeo",
+      "destination": "/entrenamiento/",
+      "permanent": true
+    }
   ]
 }
