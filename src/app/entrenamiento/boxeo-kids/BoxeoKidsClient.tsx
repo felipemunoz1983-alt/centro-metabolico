@@ -1,30 +1,35 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { StickyAgendar } from "@/components/ui/StickyAgendar";
 import { WHATSAPP } from "@/lib/contacto";
 
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /*
   Boxeo Kids — inscripciones abiertas.
 
-  Confirmado: martes y jueves 18:00 · $15.000 al mes por niño, 8 clases.
-  Plan propio (no son los planes de adultos), así que la inscripción va por
-  WhatsApp con el mensaje del apoderado ya escrito.
+  Confirmado: martes y jueves 18:00 · desde los 12 años · $20.000 al mes por
+  niño, 8 clases. Plan propio (no son los planes de adultos), así que la
+  inscripción va por WhatsApp con el mensaje del apoderado ya escrito.
 
-  Pendiente: rango de edad (se responde por WhatsApp) y fotos de niños; hoy
-  se usa el degradado de marca, no una foto de adultos,
-  para no mostrar algo que no es. Si cambian horario o valor: HORARIO / VALOR
-  abajo, la tarjeta de /entrenamiento (id "boxeo-kids") y la parrilla.
+  Foto: recorte SIN texto del flyer 4:5 de difusión (public/boxeo-kids.webp);
+  el flyer completo 1:1 es la vista previa al compartir (boxeo-kids-og.jpg).
+  Si cambian horario, edad o valor: las constantes de abajo, la tarjeta de
+  /entrenamiento (id "boxeo-kids"), la parrilla, page.tsx y llms.txt.
 */
 
 const ROJO = "#DC2626";
 const AMBAR = "#F59E0B";
 
+const IMG = `${BP}/boxeo-kids.webp`;
 const HORARIO = "Martes y jueves · 18:00";
-const VALOR = "$15.000";
+const EDAD = "Desde los 12 años";
+const VALOR = "$20.000";
 const CLASES_MES = 8;
-const POR_CLASE = "$1.875";
+const POR_CLASE = "$2.500";
 
 const AGENDA_URL = `${WHATSAPP}?text=${encodeURIComponent(
   "Hola, quiero inscribir a mi hijo/a en Boxeo Kids (martes y jueves 18:00). ¿Me cuentas cómo reservar el cupo?",
@@ -69,31 +74,40 @@ export function BoxeoKidsClient() {
       <StickyAgendar href={AGENDA_URL} color={ROJO} />
 
       {/* ── Portada ── */}
-      <section
-        className="relative overflow-hidden px-6 pb-20 pt-32 text-center sm:pt-40"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(220,38,38,0.35) 0%, rgba(10,10,10,0) 70%), radial-gradient(ellipse 60% 40% at 80% 100%, rgba(245,158,11,0.18) 0%, rgba(10,10,10,0) 70%)",
-        }}
-      >
-        <motion.div {...aparecer} className="mx-auto max-w-3xl">
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pb-20 pt-32 text-center sm:pt-40">
+        {/* Foto de fondo + velos para que el texto se lea sobre cualquier zona. */}
+        <Image
+          src={IMG}
+          alt="Alumna de Boxeo Kids golpeando manoplas con su profesora"
+          fill
+          priority
+          className="object-cover"
+          style={{ objectPosition: "35% 40%" }}
+          sizes="100vw"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-black/60" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.15) 40%, rgba(10,10,10,0.9) 100%)" }}
+        />
+        <motion.div {...aparecer} className="relative mx-auto max-w-3xl">
           <span
             className="mb-6 inline-block rounded-full px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest"
-            style={{ backgroundColor: "rgba(0,0,0,0.55)", color: AMBAR, border: "1px solid rgba(245,158,11,0.55)" }}
+            style={{ backgroundColor: "rgba(0,0,0,0.55)", color: AMBAR, border: "1px solid rgba(245,158,11,0.55)", backdropFilter: "blur(4px)" }}
           >
             Boxeo Kids · Inscripciones abiertas
           </span>
           <h1
             className="text-5xl leading-[1.0] sm:text-6xl md:text-7xl"
-            style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em" }}
+            style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.9)" }}
           >
-            Boxeo para<br />
-            <span style={{ color: ROJO }}>niños y niñas.</span>
+            Boxeo desde<br />
+            <span style={{ color: ROJO }}>los 12 años.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-[46ch] text-base leading-relaxed text-white/70 md:text-lg">
+          <p className="mx-auto mt-6 max-w-[46ch] text-base leading-relaxed text-white/80 md:text-lg" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}>
             Técnica de boxeo, coordinación y confianza en grupos reducidos, con un profesor en cada clase.
           </p>
-          <p className="mt-5 text-base font-semibold text-white">
+          <p className="mt-5 text-base font-semibold text-white" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}>
             {HORARIO} · <span style={{ color: AMBAR }}>{VALOR} al mes</span>
           </p>
           <a
@@ -205,7 +219,7 @@ export function BoxeoKidsClient() {
           </div>
 
           <p className="mx-auto mt-6 max-w-[48ch] text-base leading-relaxed text-white/75">
-            Cupos limitados. Escríbenos por WhatsApp para reservar el cupo de tu hijo o hija; ahí te contamos también las edades del grupo.
+            {EDAD}. Cupos limitados: escríbenos por WhatsApp para reservar el cupo de tu hijo o hija.
           </p>
           <a
             href={AGENDA_URL}

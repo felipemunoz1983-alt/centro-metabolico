@@ -127,23 +127,24 @@ const cards = [
     ],
   },
   {
-    // Plan propio ($15.000 / 8 clases al mes por niño), no los planes de adultos.
-    // Sin foto propia todavía: el degradado de marca, no la foto de adultos.
+    // Plan propio ($20.000 / 8 clases al mes por niño, desde los 12 años), no los
+    // planes de adultos. Foto: recorte sin texto del flyer de difusión.
     id: "boxeo-kids",
     waLabel: "Boxeo Kids",
     badge: "BOXEO KIDS",
     name: "Boxeo\nKids",
-    tagline: "Técnica · Coordinación · Confianza",
-    image: "",
+    tagline: "Desde los 12 años · Mar y Jue 18:00",
+    image: `${BP}/boxeo-kids.webp`,
+    focusPoint: "30% 40%",
     href: "/entrenamiento/boxeo-kids",
     schedule: [{ d: "Mar y Jue", h: "18:00" }],
     gradient: "linear-gradient(135deg, #450A0A 0%, #DC2626 55%, #F59E0B 100%)",
     color: "#F59E0B",
-    planLabel: "$15.000 al mes · 8 clases",
+    planLabel: "$20.000 al mes · 8 clases",
     sessions: "8 clases / mes",
-    price: "$15.000",
+    price: "$20.000",
     bullets: [
-      "Boxeo para niños y niñas en grupos reducidos",
+      "Desde los 12 años, en grupos reducidos",
       "Profesor presente durante toda la clase",
       "Técnica real, al saco y a manoplas, dentro de juegos y circuitos",
     ],
