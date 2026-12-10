@@ -12,8 +12,9 @@ const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   Boxeo Kids — inscripciones abiertas.
 
   Confirmado: martes y jueves 18:00 · desde los 12 años · $20.000 al mes por
-  niño, 8 clases. Plan propio (no son los planes de adultos), así que la
-  inscripción va por WhatsApp con el mensaje del apoderado ya escrito.
+  niño, 8 clases. Plan propio (no son los planes de adultos): se paga con
+  Webpay en la agenda (PAGO_URL), que carga créditos que SOLO sirven para
+  Boxeo Kids. WhatsApp queda como segunda opción para quien quiera consultar.
 
   Foto: recorte SIN texto del flyer 4:5 de difusión (public/boxeo-kids.webp);
   el flyer completo 1:1 es la vista previa al compartir (boxeo-kids-og.jpg).
@@ -30,6 +31,9 @@ const EDAD = "Desde los 12 años";
 const VALOR = "$20.000";
 const CLASES_MES = 8;
 const POR_CLASE = "$2.500";
+
+/** Compra del plan de Boxeo Kids con Webpay en la agenda (solo ese plan). */
+const PAGO_URL = "https://agenda.metabolicpro.cl/reservar?cat=boxeo-kids";
 
 const AGENDA_URL = `${WHATSAPP}?text=${encodeURIComponent(
   "Hola, quiero inscribir a mi hijo/a en Boxeo Kids (martes y jueves 18:00). ¿Me cuentas cómo reservar el cupo?",
@@ -71,7 +75,7 @@ const aparecer = {
 export function BoxeoKidsClient() {
   return (
     <div className="bg-[#0A0A0A] text-white">
-      <StickyAgendar href={AGENDA_URL} color={ROJO} />
+      <StickyAgendar href={PAGO_URL} color={ROJO} />
 
       {/* ── Portada ── */}
       <section className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pb-20 pt-32 text-center sm:pt-40">
@@ -110,15 +114,23 @@ export function BoxeoKidsClient() {
           <p className="mt-5 text-base font-semibold text-white" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}>
             {HORARIO} · <span style={{ color: AMBAR }}>{VALOR} al mes</span>
           </p>
-          <a
-            href={AGENDA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-flex min-h-[52px] items-center gap-2 rounded-2xl px-8 py-4 text-base font-bold text-white"
-            style={{ backgroundColor: ROJO, boxShadow: "0 0 40px rgba(220,38,38,0.4)" }}
-          >
-            Reservar cupo por WhatsApp →
-          </a>
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <a
+              href={PAGO_URL}
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl px-8 py-4 text-base font-bold text-white"
+              style={{ backgroundColor: ROJO, boxShadow: "0 0 40px rgba(220,38,38,0.4)" }}
+            >
+              Inscribir y pagar con Webpay →
+            </a>
+            <a
+              href={AGENDA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white/80 underline underline-offset-4"
+            >
+              Prefiero consultar por WhatsApp
+            </a>
+          </div>
         </motion.div>
       </section>
 
@@ -219,17 +231,26 @@ export function BoxeoKidsClient() {
           </div>
 
           <p className="mx-auto mt-6 max-w-[48ch] text-base leading-relaxed text-white/75">
-            {EDAD}. Cupos limitados: escríbenos por WhatsApp para reservar el cupo de tu hijo o hija.
+            {EDAD}. Cupos limitados: inscribe y paga con Webpay, y con el correo de la
+            inscripción tu hijo o hija reserva sus clases desde la app.
           </p>
-          <a
-            href={AGENDA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-2xl px-8 py-4 text-base font-bold text-white"
-            style={{ backgroundColor: ROJO, boxShadow: "0 0 32px rgba(220,38,38,0.35)" }}
-          >
-            Reservar cupo por WhatsApp →
-          </a>
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <a
+              href={PAGO_URL}
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl px-8 py-4 text-base font-bold text-white"
+              style={{ backgroundColor: ROJO, boxShadow: "0 0 32px rgba(220,38,38,0.35)" }}
+            >
+              Inscribir y pagar con Webpay →
+            </a>
+            <a
+              href={AGENDA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white/80 underline underline-offset-4"
+            >
+              Prefiero consultar por WhatsApp
+            </a>
+          </div>
           <p className="mt-6 text-sm text-white/55">
             ¿Buscas entrenamiento para adultos?{" "}
             <Link href="/entrenamiento/" className="font-semibold underline underline-offset-2" style={{ color: ROJO }}>
