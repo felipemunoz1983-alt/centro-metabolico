@@ -300,13 +300,15 @@ const PROG: Record<string, string> = {
   "Híbrido": "#7C3AED",
   // Ámbar oscuro: el texto blanco de la pastilla se lee (el ámbar claro no).
   "Boxeo Kids": "#B45309",
+  // Verde oscuro para que el texto blanco se lea.
+  Movilidad: "#047857",
 };
 const ROWS: { time: string; cells: Record<string, string[]> }[] = [
   { time: "08:00", cells: { Lun: ["Fuerza"], Mar: ["Fuerza"], "Mié": ["Fuerza"], Vie: ["Fuerza"] } },
   { time: "08:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
   { time: "09:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"] } },
   { time: "09:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "10:00", cells: { Vie: ["Pilates"], "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates"] } },
+  { time: "10:00", cells: { Vie: ["Pilates"], "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates", "Movilidad"] } },
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
   { time: "11:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"], Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
