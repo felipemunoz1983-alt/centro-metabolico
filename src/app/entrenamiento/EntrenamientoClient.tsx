@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PlanesPricing } from "@/components/sections/PlanesPricing";
@@ -303,12 +303,74 @@ const PROG: Record<string, string> = {
   // Verde oscuro para que el texto blanco se lea.
   Movilidad: "#047857",
 };
-const ROWS: { time: string; cells: Record<string, string[]> }[] = [
+type Rows = { time: string; cells: Record<string, string[]> }[];
+
+/**
+ * La parrilla real vive en la agenda (tabla class_schedules). La web la pide
+ * al cargar, así cualquier cambio de horario en la agenda se ve aquí solo.
+ * ROWS de abajo es solo el respaldo si la agenda no responde.
+ */
+const HORARIOS_URL = "https://agenda.metabolicpro.cl/api/public/horarios";
+const DESDE_AGENDA: Record<string, string> = {
+  PILATES: "Pilates",
+  FUNCIONAL: "Funcional",
+  FUERZA: "Fuerza",
+  HIBRIDO: "Híbrido",
+  BOXEO_KIDS: "Boxeo Kids",
+  MOVILIDAD: "Movilidad",
+};
+// weekday de la agenda: 0 = domingo.
+const DIA_DE: string[] = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+const nombreDisciplina = (program: string) =>
+  DESDE_AGENDA[program] ??
+  program.toLowerCase().replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+const ordenProg = (p: string) => {
+  const i = Object.keys(PROG).indexOf(p);
+  return i === -1 ? 99 : i;
+};
+
+function rowsDesdeAgenda(clases: { program: string; weekday: number; time: string }[]): Rows {
+  const porHora = new Map<string, Record<string, string[]>>();
+  for (const c of clases) {
+    const dia = DIA_DE[c.weekday];
+    if (!dia) continue;
+    const cells = porHora.get(c.time) ?? {};
+    const lista = (cells[dia] ??= []);
+    const nombre = nombreDisciplina(c.program);
+    if (!lista.includes(nombre)) lista.push(nombre);
+    porHora.set(c.time, cells);
+  }
+  return [...porHora.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([time, cells]) => {
+      for (const d of Object.keys(cells)) cells[d].sort((a, b) => ordenProg(a) - ordenProg(b));
+      return { time, cells };
+    });
+}
+
+function useParrilla(): Rows {
+  const [rows, setRows] = useState<Rows>(ROWS);
+  useEffect(() => {
+    let vivo = true;
+    fetch(HORARIOS_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (vivo && j?.clases?.length) setRows(rowsDesdeAgenda(j.clases));
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, []);
+  return rows;
+}
+
+const ROWS: Rows = [
   { time: "08:00", cells: { Lun: ["Fuerza"], Mar: ["Fuerza"], "Mié": ["Fuerza"], Vie: ["Fuerza"] } },
   { time: "08:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "09:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"] } },
+  { time: "09:00", cells: { "Sáb": ["Pilates"] } },
   { time: "09:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "10:00", cells: { Vie: ["Pilates"], "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates", "Movilidad"] } },
+  { time: "10:00", cells: { "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates", "Movilidad"] } },
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
   { time: "11:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"], Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
@@ -331,6 +393,7 @@ const ETIQUETA: Record<string, string> = {
 const etiqueta = (p: string) => ETIQUETA[p] ?? p;
 
 function WeeklySchedule() {
+  const rows = useParrilla();
   const cols = "72px repeat(7, 1fr)";
   return (
     <section className="px-4 pb-20 md:px-6">
@@ -353,7 +416,7 @@ function WeeklySchedule() {
               ))}
             </div>
             {/* Rows */}
-            {ROWS.map((row) => (
+            {rows.map((row) => (
               <div key={row.time} className="grid" style={{ gridTemplateColumns: cols, borderTop: `1px solid ${t.border}` }}>
                 <div className="flex items-center justify-center py-4 text-sm font-bold" style={{ color: t.textMid, backgroundColor: t.bgSoft }}>{row.time}</div>
                 {DAYS.map((d) => {
@@ -373,7 +436,7 @@ function WeeklySchedule() {
                             <span
                               key={p}
                               className="rounded-md px-1.5 py-1.5 text-center text-[10px] font-bold uppercase leading-[1.15] text-white"
-                              style={{ backgroundColor: PROG[p] }}
+                              style={{ backgroundColor: PROG[p] ?? "#475569" }}
                             >
                               {etiqueta(p)}
                             </span>
