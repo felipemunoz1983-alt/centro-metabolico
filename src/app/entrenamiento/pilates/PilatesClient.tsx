@@ -130,7 +130,7 @@ export function PilatesClient() {
               Empieza cuando<br /><span style={{ color: PILATES }}>quieras.</span>
             </h2>
             <p className="mt-6 mb-8 max-w-[46ch] text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
-              Lun a Vie 07:30 a 10:30 — Lun a Jue desde 18:00 — Sáb y Dom en la mañana
+              Parte el lunes 11 de enero · reservas abiertas — Lun a Vie 08:30 a 10:30 — Mar, Jue y Vie desde 18:00 — Sáb y Dom en la mañana
             </p>
             <motion.a href={AGENDA_URL} className="inline-flex items-center gap-2 rounded-2xl px-10 py-4 text-base font-bold text-white" style={{ backgroundColor: PILATES }} whileHover={{ scale: 1.05, boxShadow: "0 0 48px rgba(236,72,153,0.6)" }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
               Agendar Pilates Reformer →
@@ -170,7 +170,7 @@ export function PilatesClient() {
               </div>
 
               <p className="mb-4 text-sm leading-snug" style={{ color: "rgba(255,255,255,0.7)" }}>
-                <span className="font-bold" style={{ color: PILATES }}>Horarios:</span> Lun a Mié 07:30, 08:30, 09:30 y 10:30 · Jue 08:30 y 09:30 · Vie 07:30, 08:30 y 09:30 · Lun a Mié 18:00, 19:00 y 20:00 · Jue 20:00 · Sáb 09:00 y 10:00 · Dom 09:00, 10:00 y 11:00
+                <span className="font-bold" style={{ color: PILATES }}>Horarios:</span> desde el lunes 11 de enero · Lun a Jue 08:30, 09:30 y 10:30 · Vie 08:30, 09:00, 09:30, 10:00, 10:30 y 11:00 · Mar y Jue 18:00, 19:00 y 20:00 · Vie 18:00 y 19:00 · Sáb 09:00, 10:00 y 11:00 · Dom 10:00 y 11:00
               </p>
 
               <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "rgba(255,255,255,0.4)" }}>Plan mensual · sin compromiso · sirve en todas las disciplinas</p>

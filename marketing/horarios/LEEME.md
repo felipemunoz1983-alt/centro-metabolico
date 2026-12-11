@@ -1,11 +1,11 @@
-# Historias de horarios · diciembre 2026 / Pilates 4 de enero
+# Historias de horarios · diciembre 2026 / Pilates 11 de enero
 
 Dos variantes, 1080×1920, listas para subir:
 
 | Archivo | Qué es | Para quién |
 |---|---|---|
 | `historia-horarios-diciembre.png` (A) | Parrilla completa, Pilates destacado | Alumnos actuales y seguidores que ya entrenan |
-| `historia-pilates-4-enero.png` (B) | Solo Pilates Reformer, foto + fecha + 5 camas | Gente nueva interesada en Pilates |
+| `historia-pilates-11-enero.png` (B) | Solo Pilates Reformer, foto + fecha + 5 camas | Gente nueva interesada en Pilates |
 
 Generadores: `horarios.html` y `pilates-inicio.html`. Los horarios salen de la agenda
 (`class_schedules` activos); si cambia uno, hay que editarlo en el HTML y volver a capturar.
@@ -25,8 +25,9 @@ Generadores: `horarios.html` y `pilates-inicio.html`. Los horarios salen de la a
 | Vie 11-dic | A (parrilla) |
 | Lun 14-dic | B (Pilates) |
 | Vie 18-dic | A |
-| Lun 28-dic | B (+ texto: "queda 1 semana") |
-| Dom 3-ene | B (+ texto: "mañana parte") |
+| Lun 28-dic | B |
+| Lun 4-ene | B (+ texto: "queda 1 semana") |
+| Dom 10-ene | B (+ texto: "mañana parte") |
 
 Máximo una de estas por día. Si se pauta, frecuencia tope 3 por persona a la semana.
 
@@ -39,8 +40,8 @@ Máximo una de estas por día. Si se pauta, frecuencia tope 3 por persona a la s
 
 ## Qué medir (KPI definido antes de publicar)
 
-- **Principal:** inscripciones de Pilates en la agenda para la semana del 4 al 10 de enero.
-  Meta: **30 de 160 cupos** (32 clases × 5 camas) al 3 de enero.
+- **Principal:** inscripciones de Pilates en la agenda para la semana del 11 al 17 de enero.
+  Meta: **30 de 155 cupos** (31 clases × 5 camas) al 10 de enero.
 - **Secundario:** toques en el sticker de enlace por historia (estadísticas de Instagram).
 - Gana la variante con más toques por cada 100 vistas; esa es la que se pauta.
 

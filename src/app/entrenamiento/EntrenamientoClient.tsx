@@ -35,13 +35,13 @@ const cards = [
     focusPoint: "50% 50%",
     href: "/entrenamiento/pilates",
     schedule: [
-      { d: "Lun a Mié", h: "07:30, 08:30, 09:30, 10:30" },
-      { d: "Jue", h: "08:30, 09:30" },
-      { d: "Vie", h: "07:30, 08:30, 09:30" },
-      { d: "Lun a Mié", h: "18:00, 19:00, 20:00" },
-      { d: "Jue", h: "20:00" },
-      { d: "Sáb", h: "09:00, 10:00" },
-      { d: "Dom", h: "09:00, 10:00, 11:00" },
+      { d: "Desde el", h: "lunes 11 de enero" },
+      { d: "Lun a Jue", h: "08:30, 09:30, 10:30" },
+      { d: "Vie", h: "08:30 a 11:00 (cada 30 min)" },
+      { d: "Mar y Jue", h: "18:00, 19:00, 20:00" },
+      { d: "Vie", h: "18:00, 19:00" },
+      { d: "Sáb", h: "09:00, 10:00, 11:00" },
+      { d: "Dom", h: "10:00, 11:00" },
     ],
     gradient: "linear-gradient(135deg, #831843 0%, #EC4899 100%)",
     color: PILATES,
@@ -302,18 +302,17 @@ const PROG: Record<string, string> = {
   "Boxeo Kids": "#B45309",
 };
 const ROWS: { time: string; cells: Record<string, string[]> }[] = [
-  { time: "07:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Vie: ["Pilates"] } },
   { time: "08:00", cells: { Lun: ["Fuerza"], Mar: ["Fuerza"], "Mié": ["Fuerza"], Vie: ["Fuerza"] } },
   { time: "08:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "09:00", cells: { "Sáb": ["Pilates"], Dom: ["Pilates"] } },
+  { time: "09:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"] } },
   { time: "09:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "10:00", cells: { "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates"] } },
-  { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"] } },
-  { time: "11:00", cells: { Dom: ["Fuerza", "Pilates"] } },
+  { time: "10:00", cells: { Vie: ["Pilates"], "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates"] } },
+  { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
+  { time: "11:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"], Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
-  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Pilates", "Boxeo Kids"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Boxeo Kids"] } },
-  { time: "19:00", cells: { Lun: ["Funcional", "Fuerza", "Pilates"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza", "Pilates"], Jue: ["Fuerza", "Híbrido"] } },
-  { time: "20:00", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"] } },
+  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza"], Mar: ["Fuerza", "Pilates", "Boxeo Kids"], "Mié": ["Funcional", "Fuerza"], Jue: ["Fuerza", "Pilates", "Boxeo Kids"], Vie: ["Pilates"] } },
+  { time: "19:00", cells: { Lun: ["Funcional", "Fuerza"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza"], Jue: ["Fuerza", "Híbrido", "Pilates"], Vie: ["Pilates"] } },
+  { time: "20:00", cells: { Mar: ["Pilates"], Jue: ["Pilates"] } },
 ];
 
 /**
@@ -337,6 +336,9 @@ function WeeklySchedule() {
         <div className="mb-8 text-center">
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: BRAND }}>Parrilla semanal</p>
           <h2 className="text-3xl font-bold md:text-4xl" style={{ color: t.text, fontFamily: "var(--font-display)" }}>Horarios de entrenamiento</h2>
+          <p className="mt-3 text-sm font-semibold" style={{ color: PILATES }}>
+            Pilates Reformer parte el lunes 11 de enero · reservas abiertas
+          </p>
         </div>
 
         <div className="overflow-x-auto rounded-2xl" style={{ border: `1px solid ${t.border}` }}>

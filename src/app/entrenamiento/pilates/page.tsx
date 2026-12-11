@@ -4,7 +4,7 @@ import { PilatesClient } from "./PilatesClient";
 export const metadata: Metadata = {
   title: "Pilates Reformer en Ñuñoa",
   description:
-    "Clases de Pilates Reformer en grupos reducidos: control, core y postura. Bajo impacto, corrección en cada ejercicio y tu progreso medido con InBody. Mañanas de Lun a Vie desde 07:30, tardes de Lun a Jue desde 18:00, y Sáb y Dom en la mañana.",
+    "Clases de Pilates Reformer en grupos reducidos: control, core y postura. Bajo impacto, corrección en cada ejercicio y tu progreso medido con InBody. Parte el lunes 11 de enero. Mañanas de Lun a Vie desde 08:30, tardes de Mar, Jue y Vie desde 18:00, y Sáb y Dom en la mañana.",
   alternates: { canonical: "/entrenamiento/pilates/" },
   openGraph: {
     title: "Pilates Reformer — Centro Metabólico",
