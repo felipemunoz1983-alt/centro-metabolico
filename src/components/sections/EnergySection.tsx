@@ -210,9 +210,9 @@ export function EnergySection() {
               Todo lo que necesitas para transformar tu cuerpo está dentro de ti.<br />Nosotros ponemos la ciencia.
             </p>
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row">
-              <Link href="/asesoria" className="rounded-2xl px-7 py-3.5 text-sm font-semibold text-white transition-all" style={{ backgroundColor: "var(--brand)", boxShadow: "0 0 24px rgba(0,174,239,0.35)" }}>
+              <a href="https://agenda.metabolicpro.cl/reservar" className="rounded-2xl px-7 py-3.5 text-sm font-semibold text-white transition-all" style={{ backgroundColor: "var(--brand)", boxShadow: "0 0 24px rgba(0,174,239,0.35)" }}>
                 Agenda tu consulta →
-              </Link>
+              </a>
               <Link href="/entrenamiento" className="rounded-2xl px-7 py-3.5 text-sm font-semibold text-white transition-all" style={{ border: "1px solid rgba(255,255,255,0.3)", backgroundColor: "rgba(255,255,255,0.06)" }}>
                 Ver programas
               </Link>
@@ -239,9 +239,9 @@ export function EnergySection() {
               SALUD, ENTRENAMIENTO,<br />NUTRICIÓN Y MEDICINA.
             </h2>
             <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row">
-              <Link href="/asesoria" className="rounded-2xl px-8 py-4 text-base font-semibold text-white transition-all" style={{ backgroundColor: "var(--brand)", boxShadow: "0 0 32px rgba(0,174,239,0.4)" }}>
+              <a href="https://agenda.metabolicpro.cl/reservar" className="rounded-2xl px-8 py-4 text-base font-semibold text-white transition-all" style={{ backgroundColor: "var(--brand)", boxShadow: "0 0 32px rgba(0,174,239,0.4)" }}>
                 Agenda tu consulta →
-              </Link>
+              </a>
               <Link href="/entrenamiento" className="rounded-2xl px-8 py-4 text-base font-semibold text-white transition-all" style={{ border: "1px solid rgba(255,255,255,0.3)", backgroundColor: "rgba(255,255,255,0.06)" }}>
                 Ver programas
               </Link>

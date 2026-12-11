@@ -68,7 +68,7 @@ export function Footer() {
           {/* Navegación */}
           <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-sky-200/60 md:justify-end md:self-start">
             {navLinks.map((link) => (
-              <a key={link} href={`#${link.toLowerCase()}`} className="transition-colors hover:text-sky-300">
+              <a key={link} href={`#${link.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")}`} className="transition-colors hover:text-sky-300">
                 {link}
               </a>
             ))}
