@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 /**
  * Píxel de Meta (Instagram/Facebook Ads) para metabolicpro.cl.
  *
- * - Solo se carga si existe NEXT_PUBLIC_META_PIXEL_ID (variable de build).
+ * - Píxel 29438067472481146 (NEXT_PUBLIC_META_PIXEL_ID lo puede reemplazar).
  * - PageView en cada cambio de página (el sitio navega sin recargar).
  * - "AbrirAgenda" (evento personalizado) al hacer clic en un enlace a la agenda.
  *   La reserva confirmada (Schedule) la envía la propia agenda
@@ -24,7 +24,8 @@ function fbq(...args: unknown[]) {
 }
 
 export function MetaPixel() {
-  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  // ID público del píxel "Píxel Centro Metabólico (metabolicpro.cl)"; la variable lo puede reemplazar.
+  const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "29438067472481146";
   const pathname = usePathname();
   const firstView = useRef(true);
 
