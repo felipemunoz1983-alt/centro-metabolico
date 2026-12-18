@@ -46,7 +46,6 @@ const cards = [
     gradient: "linear-gradient(135deg, #831843 0%, #EC4899 100%)",
     color: PILATES,
     sessions: "4 clases / mes",
-    price: "Desde $40.500",
     bullets: [
       "Grupos reducidos con corrección postural en cada ejercicio",
       "Trabajo profundo de core, movilidad y control respiratorio",
@@ -69,7 +68,6 @@ const cards = [
     gradient: "linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%)",
     color: BRAND,
     sessions: "4 clases / mes",
-    price: "Desde $40.500",
     bullets: [
       "Luces de acción y reacción para mejorar tu respuesta neuromuscular",
       "Encoder deportivo para medir tu fuerza en tiempo real (1RM)",
@@ -95,7 +93,6 @@ const cards = [
     gradient: "linear-gradient(135deg, #1C1917 0%, #44403C 100%)",
     color: "#F97316",
     sessions: "4 clases / mes",
-    price: "Desde $40.500",
     bullets: [
       "Máximo 7 personas por clase para atención personalizada",
       "Medición en tiempo real de tu nivel de fuerza y fatiga",
@@ -118,7 +115,6 @@ const cards = [
     gradient: "linear-gradient(135deg, #2E1065 0%, #7C3AED 100%)",
     color: "#7C3AED",
     sessions: "4 clases / mes",
-    price: "Desde $40.500",
     bullets: [
       "Combina fuerza y resistencia en una sola sesión, estilo Hyrox",
       "Corres + estaciones funcionales: trineo, remo, sandbag, wall balls y más",
