@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { Navbar } from "@/components/sections/Navbar";
 import { AgendaModal } from "@/components/ui/AgendaModal";
 import { MetaPixel } from "@/components/providers/MetaPixel";
+import { BotonContacto } from "@/components/ui/BotonContacto";
 import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
@@ -210,6 +211,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <AgendaModal />
+          <BotonContacto />
           <MetaPixel />
         </SmoothScrollProvider>
       </body>
