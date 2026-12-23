@@ -132,6 +132,7 @@ export function AsesoriaClient() {
                 focus: "center 22%",
                 badge: "Consulta Médica",
                 price: "$60.000",
+                abono: "$30.000",
                 duration: "1 hora",
                 title: "Consulta Médica Integral",
                 quote: "Más que un chequeo, es una inversión en tu salud.",
@@ -154,6 +155,7 @@ export function AsesoriaClient() {
                 focus: "center 35%",
                 badge: "Consulta Nutricional",
                 price: "$40.000",
+                abono: "$20.000",
                 duration: "45 min",
                 title: "Consulta Nutricional",
                 quote: "Una evaluación precisa y un plan realmente adaptado a ti.",
@@ -176,6 +178,7 @@ export function AsesoriaClient() {
                 focus: "center 75%",
                 badge: "Consulta Nutricional",
                 price: "$40.000",
+                abono: "$20.000",
                 duration: "45 min",
                 title: "Consulta Nutricional",
                 quote: "Una evaluación precisa y un plan realmente adaptado a ti.",
@@ -258,6 +261,10 @@ export function AsesoriaClient() {
                             <span className="text-xs" style={{ color: t.textMuted }}>· {pro.duration}</span>
                           </div>
                         </div>
+
+                        <p className="-mt-2 mb-5 text-xs" style={{ color: t.textMid }}>
+                          Reservas con {pro.abono} y el resto lo pagas en el centro.
+                        </p>
 
                         <h2 className="mb-2 text-2xl font-bold tracking-tight" style={{ color: t.text }}>
                           {pro.title}

@@ -5,6 +5,7 @@ import Image from "next/image";
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { motion } from "framer-motion";
 import { AnimatedSection, AnimatedItem } from "@/components/ui/AnimatedSection";
+import { agendarCon } from "@/lib/contacto";
 
 /* ─── Data ──────────────────────────────────────────────────────────── */
 
@@ -50,6 +51,7 @@ const team = [
     ],
     tags: ["Nutrición Clínica", "Nutrición Deportiva", "Composición Corporal", "Control de Peso", "Metabolismo Basal"],
     cta: "Agendar consulta con Valeska",
+    servicio: "Consulta Nutricional",
   },
   {
     id: "felipe",
@@ -92,6 +94,7 @@ const team = [
     ],
     tags: ["Nutrición Deportiva", "Pérdida de Grasa", "Rendimiento Atlético", "Hipertrofia", "Metabolismo", "Telemedicina"],
     cta: "Agendar consulta con Felipe",
+    servicio: "Consulta Nutricional",
   },
   {
     id: "barbara",
@@ -134,6 +137,7 @@ const team = [
     ],
     tags: ["Medicina Metabólica", "Nutrición Clínica", "Nutrición Deportiva", "Obesidad", "Cirugía Bariátrica", "Personal Training"],
     cta: "Agendar consulta con Bárbara",
+    servicio: "Consulta Médica Integral",
   },
 ];
 
@@ -240,7 +244,7 @@ function CurriculumColumn({ member }: { member: typeof team[0] }) {
 
       {/* CTA */}
       <motion.a
-        href="#contacto"
+        href={agendarCon(member.servicio, member.name)}
         className="inline-flex w-fit items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold text-white"
         style={{ backgroundColor: "var(--brand)" }}
         whileHover={{ scale: 1.02, boxShadow: "0 8px 30px rgba(0,174,239,0.35)" }}

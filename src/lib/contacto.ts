@@ -42,3 +42,9 @@ export type CompromisoSlug = "mensual" | "trimestral" | "semestral" | "anual";
 export function comprarPlan(compromiso: CompromisoSlug, clasesMes: number): string {
   return `${SAAS}/reservar?cat=Entrenamiento&plan=${compromiso}-${clasesMes}`;
 }
+
+/** Agenda abierta en el calendario de UN profesional, con el servicio ya elegido. */
+export function agendarCon(servicio: string, profesional: string): string {
+  const q = new URLSearchParams({ servicio, pro: profesional });
+  return `https://agenda.metabolicpro.cl/reservar?${q}`;
+}

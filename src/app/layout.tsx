@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Montserrat, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Navbar } from "@/components/sections/Navbar";
-import { AgendaModal } from "@/components/ui/AgendaModal";
 import { MetaPixel } from "@/components/providers/MetaPixel";
 import { BotonContacto } from "@/components/ui/BotonContacto";
 import { SITE_URL } from "@/lib/site";
@@ -210,7 +209,6 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <Navbar />
           {children}
-          <AgendaModal />
           <BotonContacto />
           <MetaPixel />
         </SmoothScrollProvider>
