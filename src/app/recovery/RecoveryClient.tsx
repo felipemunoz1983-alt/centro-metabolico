@@ -213,7 +213,7 @@ export function RecoveryClient() {
                   Recuperación Elite
                 </h3>
                 <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  Compresión neumática secuencial. Elimina lactato, reduce inflamación y activa la circulación en 60 minutos.
+                  Compresión neumática secuencial. Elimina lactato, reduce inflamación y activa la circulación en sesiones de 30 y 45 minutos.
                 </p>
                 <span className="inline-flex items-center gap-2 text-sm font-bold" style={{ color: "#00AEEF" }}>
                   Ver servicio

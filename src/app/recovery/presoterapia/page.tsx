@@ -4,14 +4,14 @@ import { PresoterapiaClient } from "./PresoterapiaClient";
 export const metadata: Metadata = {
   title: "Presoterapia — Recuperación Elite",
   description:
-    "Compresión neumática secuencial para eliminar lactato, reducir inflamación y activar la circulación. Recupera 3× más rápido en Centro Metabólico, Santiago.",
+    "Compresión neumática secuencial para eliminar lactato, reducir inflamación y activar la circulación. Sesiones de 30 y 45 minutos en Centro Metabólico, Santiago.",
   alternates: {
     canonical: "/recovery/presoterapia/",
   },
   openGraph: {
     title: "Presoterapia — Centro Metabólico",
     description:
-      "Compresión neumática secuencial para eliminar lactato, reducir inflamación y activar la circulación en 60 minutos.",
+      "Compresión neumática secuencial para eliminar lactato, reducir inflamación y activar la circulación en sesiones de 30 y 45 minutos.",
     url: "https://www.metabolicpro.cl/recovery/presoterapia/",
     images: [
       {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Presoterapia — Centro Metabólico",
     description:
-      "Compresión neumática secuencial para eliminar lactato, reducir inflamación y activar la circulación en 60 minutos.",
+      "Compresión neumática secuencial para eliminar lactato, reducir inflamación y activar la circulación en sesiones de 30 y 45 minutos.",
     images: ["/energy.webp"],
   },
 };

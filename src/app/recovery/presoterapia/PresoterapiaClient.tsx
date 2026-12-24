@@ -19,7 +19,7 @@ const BENEFITS = [
   {
     n: "03",
     t: "Alivia\nel dolor",
-    b: "60 minutos que dejan las piernas ligeras y listas para el próximo entrenamiento.",
+    b: "Sesiones que dejan las piernas ligeras y listas para el próximo entrenamiento.",
   },
 ];
 
@@ -31,8 +31,8 @@ const HOW = [
   },
   {
     n: "02",
-    t: "Sesión de\n60 minutos",
-    b: "Ciclos de compresión secuencial de distal a proximal. Temperatura opcional.",
+    t: "Sesión de\n30 o 45 minutos",
+    b: "30 minutos en el pack de 3 sesiones y 45 en los planes mensuales. Ciclos de compresión secuencial de distal a proximal. Temperatura opcional.",
   },
   {
     n: "03",
@@ -82,7 +82,7 @@ export function PresoterapiaClient() {
           <motion.h1
             initial={{ opacity: 0, y: 36 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.2 }}
-            className="text-5xl sm:text-6xl md:text-8xl leading-[0.95] text-white mb-6 max-w-3xl"
+            className="text-[2.6rem] sm:text-6xl md:text-8xl leading-[0.95] text-white mb-6 max-w-3xl"
             style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", textShadow: "0 2px 20px rgba(0,0,0,0.95), 0 4px 40px rgba(0,0,0,0.9)" }}
           >
             Recuperación<br /><span style={{ color: ACCENT }}>Elite.</span>
@@ -93,7 +93,7 @@ export function PresoterapiaClient() {
             className="text-base md:text-lg leading-relaxed max-w-md mb-10"
             style={{ color: "rgba(255,255,255,0.65)" }}
           >
-            Compresión neumática secuencial para acelerar tu recuperación hasta 3× más rápido. Para atletas que no se detienen.
+            Compresión neumática secuencial para aliviar tus piernas después de entrenar. Para atletas que no se detienen.
           </motion.p>
           <motion.a
             href="#reservar"
@@ -157,7 +157,7 @@ export function PresoterapiaClient() {
             className="mb-12 text-4xl md:text-5xl text-white hyphens-auto break-words"
             style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: "1.1" }}
           >
-            60 minutos.<br />Sin complicaciones.
+            30 o 45 minutos.<br />Sin complicaciones.
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-3 border-t border-white/10">
             {HOW.map(({ n, t, b }, i) => (
@@ -195,11 +195,10 @@ export function PresoterapiaClient() {
 
       {/* ── STATS ──────────────────────────────────────────────────── */}
       <section style={{ backgroundColor: ACCENT }} className="py-20">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 md:px-16 grid grid-cols-3 gap-8 text-center">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 md:px-16 grid grid-cols-2 gap-8 text-center">
           {[
-            { num: "60", suffix: "min", label: "duración de sesión" },
-            { num: "3×", suffix: "", label: "más rápido que el reposo pasivo" },
-            { num: "98", suffix: "%", label: "de clientes repiten" },
+            { num: "30", suffix: "min", label: "por sesión en el pack de 3" },
+            { num: "45", suffix: "min", label: "por sesión en planes mensuales" },
           ].map(({ num, suffix, label }) => (
             <div key={label}>
               <div className="leading-none mb-2">
