@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrusel · 5 tendencias fitness 2027 (1080×1350)</title>
+<!-- Para regenerar las láminas: ver LEEME.md -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #222; font-family: "Montserrat", sans-serif; -webkit-font-smoothing: antialiased; }
+  .l { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #03080F; color: #fff; margin-bottom: 40px; }
+  .foto { position: absolute; top: 0; left: 0; width: 1080px; height: 740px; object-fit: cover; }
+  .corte { position: absolute; top: 540px; left: 0; right: 0; height: 201px; background: linear-gradient(to bottom, rgba(3,8,15,0), #03080F); }
+  .txt { position: absolute; left: 72px; right: 72px; top: 640px; }
+  h1, h2, .n { font-family: "Bebas Neue", sans-serif; font-weight: 400; }
+  h2 { font-size: 118px; line-height: .92; }
+  h2 em, h1 em { font-style: normal; color: #00AEEF; }
+  p { font-size: 37px; line-height: 1.36; font-weight: 500; color: #D5DEE8; margin-top: 26px; text-wrap: pretty; }
+  p b { font-weight: 800; color: #fff; }
+  /* Escala de los 10 puestos: la barra encendida es el lugar en el ranking. */
+  .rank { display: flex; align-items: flex-end; gap: 22px; margin-bottom: 26px; }
+  .n { font-size: 150px; line-height: .78; color: #00AEEF; }
+  .rank div { flex: 1; }
+  .rank small { display: block; font-size: 27px; font-weight: 700; margin-bottom: 14px; text-shadow: 0 2px 14px #03080F; }
+  .rank .barras { display: flex; gap: 8px; }
+  .barras i { flex: 1; height: 10px; border-radius: 5px; background: #33445A; }
+  .barras i.si { background: #00AEEF; }
+  .pie { position: absolute; left: 72px; right: 72px; bottom: 54px; display: flex; justify-content: space-between; font-size: 25px; font-weight: 600; color: #9FB0C3; }
+  .portada .foto { height: 1350px; }
+  .portada .corte { top: 250px; height: 1100px; background: linear-gradient(to bottom, rgba(3,8,15,0), rgba(3,8,15,.9) 52%, #03080F); }
+  .portada .txt { top: auto; bottom: 150px; }
+  h1 { font-size: 206px; line-height: .86; }
+  .portada p { font-size: 43px; }
+  .fin .txt { top: 84px; }
+  .fin h2 { font-size: 158px; }
+  .lista { margin-top: 44px; list-style: none; }
+  .lista li { display: flex; align-items: baseline; gap: 26px; padding: 21px 0; border-top: 2px solid #1B2A3E; font-size: 35px; font-weight: 500; color: #D5DEE8; line-height: 1.25; }
+  .lista b { color: #fff; font-weight: 800; flex: 0 0 372px; }
+  .cta { margin-top: 36px; background: #00AEEF; color: #03080F; border-radius: 28px; padding: 32px; text-align: center; font-size: 46px; font-weight: 800; }
+  .cta span { display: block; font-size: 33px; font-weight: 700; margin-top: 4px; }
+  .logo { position: absolute; bottom: 62px; left: 72px; height: 100px; }
+  .fuente { position: absolute; bottom: 62px; right: 72px; width: 640px; margin: 0; text-align: right; font-size: 21px; line-height: 1.4; color: #9FB0C3; }
+</style>
+</head>
+<body>
+<script>
+const F = "../../public/";
+const T = [
+  { n: 3, foto: F + "pilates.webp", pos: "50% 40%", mov: "Tendencia n.º 3 · subió desde el 5",
+    t: "Equilibrio y core:<br><em>Pilates Reformer</em>",
+    p: "Moverte con control y bajo impacto. Son <b>5 camas por clase</b>, así el profe te corrige a ti. Parte el <b>lunes 11 de enero</b> y ya puedes reservar." },
+  { n: 5, foto: F + "fuerza4.webp", pos: "50% 32%", mov: "Tendencia n.º 5 · subió desde el 7",
+    t: "La fuerza<br><em>de siempre</em>",
+    p: "Técnica y progresión, sin inventos. <b>Máximo 7 personas</b>, profesor en cada sesión y un sensor que mide tu fuerza mientras entrenas." },
+  { n: 6, foto: F + "pq-peso.webp", pos: "50% 0%", mov: "Tendencia n.º 6 · control del peso",
+    t: "Baja grasa,<br><em>cuida tu músculo</em>",
+    p: "La balanza no te dice qué estás perdiendo. El <b>InBody separa grasa y músculo</b>. Importa aún más si tu médico te indicó un medicamento para bajar de peso." },
+  { n: 7, foto: F + "funcional.webp", pos: "50% 45%", mov: "Tendencia n.º 7 · subió desde el 13",
+    t: "Entrenar<br><em>en grupo</em>",
+    p: "Es más fácil no faltar cuando te esperan. En Funcional entrenas en <b>grupo reducido</b>, con luces que te hacen reaccionar." },
+  { n: 8, foto: "vo2max.jpg", pos: "50% 0%", mov: "Tendencia n.º 8 · tecnología con datos",
+    t: "Entrena con<br><em>tus propios datos</em>",
+    p: "El reloj estima. El <b>test de VO₂máx mide</b> el aire que respiras y te entrega tus zonas de entrenamiento <b>el mismo día</b>." },
+];
+const barras = (n) => Array.from({ length: 10 }, (_, i) => `<i class="${i + 1 === n ? "si" : ""}"></i>`).join("");
+const pie = (d) => `<div class="pie"><span>@centrometabolicpro</span><span>${d}</span></div>`;
+document.body.innerHTML = `
+<section class="l portada"><img class="foto" src="${F}halterofilia.webp" style="object-position:22% 50%"><div class="corte"></div>
+  <div class="txt"><h1>El fitness<br>que viene<br><em>en 2027</em></h1><p><b>5 de las 10 tendencias mundiales</b> las puedes entrenar o medir en Ñuñoa.</p></div>
+  ${pie("Desliza →")}</section>` +
+T.map((x, i) => `<section class="l"><img class="foto" src="${x.foto}" style="object-position:${x.pos}"><div class="corte"></div>
+  <div class="txt"><div class="rank"><span class="n">${x.n}</span><div><small>${x.mov}</small><div class="barras">${barras(x.n)}</div></div></div>
+  <h2>${x.t}</h2><p>${x.p}</p></div>
+  ${pie(`${i + 2} de 7`)}</section>`).join("") + `
+<section class="l fin"><div class="txt"><h2>¿Por cuál<br><em>partes tú?</em></h2>
+  <ul class="lista">
+    <li><b>Moverte mejor</b>Pilates Reformer</li>
+    <li><b>Ganar fuerza</b>Fuerza IRONFIT</li>
+    <li><b>Saber qué pierdes</b>Evaluación InBody</li>
+    <li><b>Ser constante</b>Funcional en grupo</li>
+    <li><b>Conocer tus zonas</b>Test de VO₂máx</li>
+  </ul>
+  <div class="cta">Reserva tu hora<span>agenda.metabolicpro.cl</span></div></div>
+  <img class="logo" src="${F}logo-cm.png">
+  <p class="fuente">Tendencias: Worldwide Fitness Trends 2027, American College of Sports Medicine (ACSM). Centro Metabólico no está afiliado al ACSM.</p></section>`;
+</script>
+</body>
+</html>
