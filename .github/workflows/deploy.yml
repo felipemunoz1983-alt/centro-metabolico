@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: GitHub Pages (redirección a metabolicpro.cl)
 
 on:
   push:
@@ -23,15 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /centro-metabolico
+      # El sitio oficial vive en https://www.metabolicpro.cl (Vercel).
+      # GitHub Pages solo publica páginas que redirigen ahí, para no duplicar contenido en Google.
+      - name: Generar redirecciones a metabolicpro.cl
+        run: node scripts/gh-pages-redirects.mjs out
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
