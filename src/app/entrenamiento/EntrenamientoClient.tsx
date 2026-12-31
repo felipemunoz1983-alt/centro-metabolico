@@ -37,7 +37,7 @@ const cards = [
     schedule: [
       { d: "Desde el", h: "lunes 11 de enero" },
       { d: "Lun a Jue", h: "08:30, 09:30, 10:30" },
-      { d: "Vie", h: "08:30 a 11:00 (cada 30 min)" },
+      { d: "Vie", h: "08:30, 09:30, 10:30, 11:00" },
       { d: "Mar y Jue", h: "18:00, 19:00, 20:00" },
       { d: "Vie", h: "18:00, 19:00" },
       { d: "Sáb", h: "09:00, 10:00, 11:00" },

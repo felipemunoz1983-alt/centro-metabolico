@@ -8,9 +8,24 @@ import { StickyAgendar } from "@/components/ui/StickyAgendar";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan, CLASES_URL } from "@/lib/contacto";
+import { resumirHorario, resumirTardes, useClases, type Clase } from "@/lib/horarios";
 
 const AGENDA_URL = waPlan("Pilates Reformer");
 const PILATES = "#EC4899";
+
+/** Solo respaldo (y HTML inicial): los horarios vigentes los entrega la agenda. */
+const RESPALDO: Clase[] = (
+  [
+    [[1, 2, 3, 4, 5], ["08:30", "09:30", "10:30"]],
+    [[5], ["11:00"]],
+    [[2, 4, 5], ["18:00", "19:00"]],
+    [[2, 4], ["20:00"]],
+    [[6], ["09:00", "10:00", "11:00"]],
+    [[0], ["10:00", "11:00"]],
+  ] as [number[], string[]][]
+).flatMap(([dias, horas]) =>
+  dias.flatMap((weekday) => horas.map((time) => ({ program: "PILATES", weekday, time }))),
+);
 
 function interp(p: number, ins: number[], outs: number[]): number {
   const n = ins.length;
@@ -26,6 +41,9 @@ function interp(p: number, ins: number[], outs: number[]): number {
 }
 
 export function PilatesClient() {
+  const clases = useClases("PILATES", RESPALDO);
+  const horario = resumirHorario(clases);
+  const tardes = resumirTardes(clases);
   const heroRef  = useRef<HTMLElement>(null);
   const descRef  = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLDivElement>(null);
@@ -129,7 +147,7 @@ export function PilatesClient() {
               Empieza cuando<br /><span style={{ color: PILATES }}>quieras.</span>
             </h2>
             <p className="mt-6 mb-8 max-w-[46ch] text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
-              Parte el lunes 11 de enero · reservas abiertas — Lun a Vie 08:30 a 10:30 — Mar, Jue y Vie desde 18:00 — Sáb y Dom en la mañana
+              Parte el lunes 11 de enero · reservas abiertas{tardes && <><br />Clases en la mañana y en la tarde ({tardes})</>}
             </p>
             <motion.a href={AGENDA_URL} className="inline-flex items-center gap-2 rounded-2xl px-10 py-4 text-base font-bold text-white" style={{ backgroundColor: PILATES }} whileHover={{ scale: 1.05, boxShadow: "0 0 48px rgba(236,72,153,0.6)" }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
               Agendar Pilates Reformer →
@@ -167,10 +185,6 @@ export function PilatesClient() {
                   <img src={`${BP}/inbody-logo.png`} alt="InBody" className="inline-block align-[-0.12em]" style={{ height: "1.05em", width: "auto", filter: "brightness(0) invert(1)" }} /> para medir tu progreso.
                 </p>
               </div>
-
-              <p className="mb-4 text-sm leading-snug" style={{ color: "rgba(255,255,255,0.7)" }}>
-                <span className="font-bold" style={{ color: PILATES }}>Horarios:</span> desde el lunes 11 de enero · Lun a Jue 08:30, 09:30 y 10:30 · Vie 08:30, 09:00, 09:30, 10:00, 10:30 y 11:00 · Mar y Jue 18:00, 19:00 y 20:00 · Vie 18:00 y 19:00 · Sáb 09:00, 10:00 y 11:00 · Dom 10:00 y 11:00
-              </p>
 
               <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "rgba(255,255,255,0.4)" }}>Plan mensual · sin compromiso · sirve en todas las disciplinas</p>
               <ul className="mb-4 space-y-2.5">
@@ -234,6 +248,36 @@ export function PilatesClient() {
             </div>
             <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.3) 30%, transparent 60%)" }} />
           </div>
+        </div>
+      </section>
+
+      <section id="horarios" className="bg-[#0A0A0A] px-4 py-16 sm:px-10 md:py-24">
+        <div className="mx-auto max-w-[820px]">
+          <h2 className="text-4xl text-white md:text-5xl" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: "1.1" }}>Horarios de Pilates</h2>
+          <p className="mb-6 mt-3 text-base" style={{ color: "rgba(255,255,255,0.7)" }}>
+            Desde el lunes 11 de enero. Cada clase dura 60 minutos.
+          </p>
+          <table className="w-full text-left text-sm md:text-lg" style={{ color: "rgba(255,255,255,0.85)" }}>
+            <thead>
+              <tr style={{ color: PILATES }}>
+                <th scope="col" className="py-2 pr-3 font-bold">Día</th>
+                <th scope="col" className="py-2 pr-3 font-bold">Mañana</th>
+                <th scope="col" className="py-2 font-bold">Tarde</th>
+              </tr>
+            </thead>
+            <tbody>
+              {horario.map((f) => (
+                <tr key={f.dias} className="border-t border-white/15 align-top tabular-nums">
+                  <th scope="row" className="whitespace-nowrap py-3 pr-3 font-semibold text-white">{f.dias}</th>
+                  <td className="py-3 pr-3">{f.manana.join(" · ") || "—"}</td>
+                  <td className="py-3">{f.tarde.join(" · ") || "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <a href={CLASES_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-[48px] items-center rounded-2xl px-8 py-3 text-base font-bold text-white" style={{ backgroundColor: PILATES }}>
+            Reservar mi clase →
+          </a>
         </div>
       </section>
     </div>
