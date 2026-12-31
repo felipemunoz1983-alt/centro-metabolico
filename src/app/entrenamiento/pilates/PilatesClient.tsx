@@ -8,24 +8,21 @@ import { StickyAgendar } from "@/components/ui/StickyAgendar";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan, CLASES_URL } from "@/lib/contacto";
-import { resumirHorario, resumirTardes, useClases, type Clase } from "@/lib/horarios";
+import { respaldo, resumirTardes, useClases } from "@/lib/horarios";
+import { HorariosClase } from "@/components/sections/HorariosClase";
 
 const AGENDA_URL = waPlan("Pilates Reformer");
 const PILATES = "#EC4899";
 
 /** Solo respaldo (y HTML inicial): los horarios vigentes los entrega la agenda. */
-const RESPALDO: Clase[] = (
-  [
-    [[1, 2, 3, 4, 5], ["08:30", "09:30", "10:30"]],
-    [[5], ["11:00"]],
-    [[2, 4, 5], ["18:00", "19:00"]],
-    [[2, 4], ["20:00"]],
-    [[6], ["09:00", "10:00", "11:00"]],
-    [[0], ["10:00", "11:00"]],
-  ] as [number[], string[]][]
-).flatMap(([dias, horas]) =>
-  dias.flatMap((weekday) => horas.map((time) => ({ program: "PILATES", weekday, time }))),
-);
+const RESPALDO = respaldo("PILATES", [
+  [[1, 2, 3, 4, 5], ["08:30", "09:30", "10:30"]],
+  [[5], ["11:00"]],
+  [[2, 4, 5], ["18:00", "19:00"]],
+  [[2, 4], ["20:00"]],
+  [[6], ["09:00", "10:00", "11:00"]],
+  [[0], ["10:00", "11:00"]],
+]);
 
 function interp(p: number, ins: number[], outs: number[]): number {
   const n = ins.length;
@@ -42,7 +39,6 @@ function interp(p: number, ins: number[], outs: number[]): number {
 
 export function PilatesClient() {
   const clases = useClases("PILATES", RESPALDO);
-  const horario = resumirHorario(clases);
   const tardes = resumirTardes(clases);
   const heroRef  = useRef<HTMLElement>(null);
   const descRef  = useRef<HTMLElement>(null);
@@ -251,35 +247,12 @@ export function PilatesClient() {
         </div>
       </section>
 
-      <section id="horarios" className="bg-[#0A0A0A] px-4 py-16 sm:px-10 md:py-24">
-        <div className="mx-auto max-w-[820px]">
-          <h2 className="text-4xl text-white md:text-5xl" style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: "1.1" }}>Horarios de Pilates</h2>
-          <p className="mb-6 mt-3 text-base" style={{ color: "rgba(255,255,255,0.7)" }}>
-            Desde el lunes 11 de enero. Cada clase dura 60 minutos.
-          </p>
-          <table className="w-full text-left text-sm md:text-lg" style={{ color: "rgba(255,255,255,0.85)" }}>
-            <thead>
-              <tr style={{ color: PILATES }}>
-                <th scope="col" className="py-2 pr-3 font-bold">Día</th>
-                <th scope="col" className="py-2 pr-3 font-bold">Mañana</th>
-                <th scope="col" className="py-2 font-bold">Tarde</th>
-              </tr>
-            </thead>
-            <tbody>
-              {horario.map((f) => (
-                <tr key={f.dias} className="border-t border-white/15 align-top tabular-nums">
-                  <th scope="row" className="whitespace-nowrap py-3 pr-3 font-semibold text-white">{f.dias}</th>
-                  <td className="py-3 pr-3">{f.manana.join(" · ") || "—"}</td>
-                  <td className="py-3">{f.tarde.join(" · ") || "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <a href={CLASES_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-[48px] items-center rounded-2xl px-8 py-3 text-base font-bold text-white" style={{ backgroundColor: PILATES }}>
-            Reservar mi clase →
-          </a>
-        </div>
-      </section>
+      <HorariosClase
+        titulo="Horarios de Pilates"
+        color={PILATES}
+        clases={clases}
+        nota="Desde el lunes 11 de enero. Cada clase dura 60 minutos."
+      />
     </div>
   );
 }

@@ -7,6 +7,8 @@ import { StickyAgendar } from "@/components/ui/StickyAgendar";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan, CLASES_URL } from "@/lib/contacto";
+import { respaldo, useClases } from "@/lib/horarios";
+import { HorariosClase } from "@/components/sections/HorariosClase";
 
 const AGENDA_URL = waPlan("Fuerza IRONFIT");
 const BRAND = "#00AEEF";
@@ -25,7 +27,16 @@ function interp(p: number, ins: number[], outs: number[]): number {
   return outs[n - 1];
 }
 
+/** Solo respaldo (y HTML inicial): los horarios vigentes los entrega la agenda. */
+const RESPALDO = respaldo("FUERZA", [
+  [[1, 2, 3, 5], ["08:00"]],
+  [[3], ["12:30"]],
+  [[1, 2, 3, 4], ["18:00", "19:00"]],
+  [[0], ["10:00", "11:00"]],
+]);
+
 export function FuerzaClient() {
+  const clases = useClases("FUERZA", RESPALDO);
   const heroRef  = useRef<HTMLElement>(null);
   const descRef  = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLDivElement>(null);
@@ -158,9 +169,6 @@ export function FuerzaClient() {
                   <img src={`${BP}/inbody-logo.png`} alt="InBody" className="inline-block align-[-0.12em]" style={{ height: "1.05em", width: "auto", filter: "brightness(0) invert(1)" }} />.
                 </p>
               </div>
-              <p className="mb-4 text-sm leading-snug" style={{ color: "rgba(255,255,255,0.7)" }}>
-                <span className="font-bold" style={{ color: ORANGE }}>Horarios:</span> Lun, Mar, Mié y Vie 08:00 · Mié 12:30 · Lun a Jue 18:00 y 19:00 · Dom 10:00 y 11:00
-              </p>
               <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "rgba(255,255,255,0.4)" }}>Plan mensual · sin compromiso · sirve en todas las disciplinas</p>
               <ul className="mb-4 space-y-2.5">
                 {[
@@ -225,6 +233,8 @@ export function FuerzaClient() {
           </div>
         </div>
       </section>
+
+      <HorariosClase titulo="Horarios de Fuerza" color={ORANGE} clases={clases} />
     </div>
   );
 }

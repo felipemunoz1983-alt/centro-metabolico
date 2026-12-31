@@ -10,6 +10,7 @@ import { PLANES_FAQ } from "@/lib/planes";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan } from "@/lib/contacto";
+import { HORARIOS_URL, horarioCorto, respaldo, useClases } from "@/lib/horarios";
 const BRAND = "#00AEEF";
 const PILATES = "#EC4899";
 
@@ -34,15 +35,6 @@ const cards = [
     image: `${BP}/pilates-card.webp`,
     focusPoint: "50% 50%",
     href: "/entrenamiento/pilates",
-    schedule: [
-      { d: "Desde el", h: "lunes 11 de enero" },
-      { d: "Lun a Jue", h: "08:30, 09:30, 10:30" },
-      { d: "Vie", h: "08:30, 09:30, 10:30, 11:00" },
-      { d: "Mar y Jue", h: "18:00, 19:00, 20:00" },
-      { d: "Vie", h: "18:00, 19:00" },
-      { d: "Sáb", h: "09:00, 10:00, 11:00" },
-      { d: "Dom", h: "10:00, 11:00" },
-    ],
     gradient: "linear-gradient(135deg, #831843 0%, #EC4899 100%)",
     color: PILATES,
     sessions: "4 clases / mes",
@@ -61,10 +53,6 @@ const cards = [
     tagline: "Velocidad · Coordinación · Agilidad",
     image: `${BP}/funcional.webp`,
     href: "/entrenamiento/funcional",
-    schedule: [
-      { d: "Lun y Mié", h: "18:00, 19:00" },
-      { d: "Sáb", h: "10:00" },
-    ],
     gradient: "linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%)",
     color: BRAND,
     sessions: "4 clases / mes",
@@ -84,12 +72,6 @@ const cards = [
     image: `${BP}/fuerza4.webp`,
     focusPoint: "50% 50%",
     href: "/entrenamiento/fuerza",
-    schedule: [
-      { d: "Lun, Mar, Mié y Vie", h: "08:00" },
-      { d: "Mié", h: "12:30" },
-      { d: "Lun a Jue", h: "18:00, 19:00" },
-      { d: "Dom", h: "10:00, 11:00" },
-    ],
     gradient: "linear-gradient(135deg, #1C1917 0%, #44403C 100%)",
     color: "#F97316",
     sessions: "4 clases / mes",
@@ -109,9 +91,6 @@ const cards = [
     image: `${BP}/hibrido.webp`,
     focusPoint: "50% 50%",
     href: "/entrenamiento/hibrido",
-    schedule: [
-      { d: "Mar y Jue", h: "19:00" },
-    ],
     gradient: "linear-gradient(135deg, #2E1065 0%, #7C3AED 100%)",
     color: "#7C3AED",
     sessions: "4 clases / mes",
@@ -129,11 +108,10 @@ const cards = [
     waLabel: "Boxeo Kids",
     badge: "BOXEO KIDS",
     name: "Boxeo\nKids",
-    tagline: "Desde los 12 años · Mar y Jue 18:00",
+    tagline: "Desde los 12 años",
     image: `${BP}/boxeo-kids.webp`,
     focusPoint: "30% 40%",
     href: "/entrenamiento/boxeo-kids",
-    schedule: [{ d: "Mar y Jue", h: "18:00" }],
     gradient: "linear-gradient(135deg, #450A0A 0%, #DC2626 55%, #F59E0B 100%)",
     color: "#F59E0B",
     planLabel: "$20.000 al mes · 8 clases",
@@ -149,6 +127,14 @@ const cards = [
 
 /* ── Tarjeta con parallax independiente ─────────────────────────── */
 type Card = typeof cards[0] & { focusPoint?: string };
+
+const BOXEO_KIDS = respaldo("BOXEO_KIDS", [[[2, 4], ["18:00"]]]);
+
+/** Horario de Boxeo Kids en su tarjeta, tal como está en la agenda. */
+function HorarioKids() {
+  const h = horarioCorto(useClases("BOXEO_KIDS", BOXEO_KIDS));
+  return h ? <> · {h}</> : null;
+}
 
 function TrainingCard({ card, index }: { card: Card; index: number }) {
   const [open, setOpen] = useState(false);
@@ -222,7 +208,7 @@ function TrainingCard({ card, index }: { card: Card; index: number }) {
         </h2>
 
         {/* Tagline — altura fija (2 líneas) */}
-        <p className="mb-3 min-h-[2.5rem] text-sm font-medium text-white/75" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}>{card.tagline}</p>
+        <p className="mb-3 min-h-[2.5rem] text-sm font-medium text-white/75" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.6)" }}>{card.tagline}{card.id === "boxeo-kids" && <HorarioKids />}</p>
 
         {/* Créditos (el precio real vive en las tarjetas de créditos) */}
         <p className="mb-6 text-sm font-semibold uppercase tracking-widest" style={{ color: card.color, textShadow: "0 1px 10px rgba(0,0,0,0.65)" }}>
@@ -306,7 +292,6 @@ type Rows = { time: string; cells: Record<string, string[]> }[];
  * al cargar, así cualquier cambio de horario en la agenda se ve aquí solo.
  * ROWS de abajo es solo el respaldo si la agenda no responde.
  */
-const HORARIOS_URL = "https://agenda.metabolicpro.cl/api/public/horarios";
 const DESDE_AGENDA: Record<string, string> = {
   PILATES: "Pilates",
   FUNCIONAL: "Funcional",

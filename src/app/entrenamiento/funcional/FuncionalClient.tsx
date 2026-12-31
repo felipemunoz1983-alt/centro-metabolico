@@ -7,6 +7,8 @@ import { StickyAgendar } from "@/components/ui/StickyAgendar";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan, CLASES_URL } from "@/lib/contacto";
+import { respaldo, useClases } from "@/lib/horarios";
+import { HorariosClase } from "@/components/sections/HorariosClase";
 
 const AGENDA_URL = waPlan("Entrenamiento Funcional");
 const BRAND = "#00AEEF";
@@ -24,7 +26,14 @@ function interp(p: number, ins: number[], outs: number[]): number {
   return outs[n - 1];
 }
 
+/** Solo respaldo (y HTML inicial): los horarios vigentes los entrega la agenda. */
+const RESPALDO = respaldo("FUNCIONAL", [
+  [[1, 3], ["18:00", "19:00"]],
+  [[6], ["10:00"]],
+]);
+
 export function FuncionalClient() {
+  const clases = useClases("FUNCIONAL", RESPALDO);
   const heroRef   = useRef<HTMLElement>(null);
   const descRef   = useRef<HTMLElement>(null);
   const bgImgRef  = useRef<HTMLDivElement>(null);
@@ -186,9 +195,6 @@ export function FuncionalClient() {
                   <img src={`${BP}/inbody-logo.png`} alt="InBody" className="inline-block align-[-0.12em]" style={{ height: "1.05em", width: "auto", filter: "brightness(0) invert(1)" }} />.
                 </p>
               </div>
-              <p className="mb-4 text-sm leading-snug" style={{ color: "rgba(255,255,255,0.7)" }}>
-                <span className="font-bold" style={{ color: BRAND }}>Horarios:</span> Lun y Mié 18:00 y 19:00 · Sáb 10:00
-              </p>
               <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "rgba(255,255,255,0.4)" }}>Plan mensual · sin compromiso · sirve en todas las disciplinas</p>
               <ul className="mb-4 space-y-2.5">
                 {[
@@ -256,6 +262,8 @@ export function FuncionalClient() {
           </div>
         </div>
       </section>
+
+      <HorariosClase titulo="Horarios de Funcional" color={BRAND} clases={clases} />
     </div>
   );
 }

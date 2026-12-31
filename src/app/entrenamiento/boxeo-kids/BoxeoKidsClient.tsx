@@ -5,13 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { StickyAgendar } from "@/components/ui/StickyAgendar";
 import { WHATSAPP } from "@/lib/contacto";
+import { horarioCorto, respaldo, useClases } from "@/lib/horarios";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /*
   Boxeo Kids — inscripciones abiertas.
 
-  Confirmado: martes y jueves 18:00 · desde los 12 años · $20.000 al mes por
+  Horario: lo entrega la agenda · desde los 12 años · $20.000 al mes por
   niño, 8 clases. Plan propio (no son los planes de adultos): se paga con
   Webpay en la agenda (PAGO_URL), que carga créditos que SOLO sirven para
   Boxeo Kids. WhatsApp queda como segunda opción para quien quiera consultar.
@@ -26,7 +27,8 @@ const ROJO = "#DC2626";
 const AMBAR = "#F59E0B";
 
 const IMG = `${BP}/boxeo-kids.webp`;
-const HORARIO = "Martes y jueves · 18:00";
+/** Solo respaldo (y HTML inicial): los horarios vigentes los entrega la agenda. */
+const RESPALDO = respaldo("BOXEO_KIDS", [[[2, 4], ["18:00"]]]);
 const EDAD = "Desde los 12 años";
 const VALOR = "$20.000";
 const CLASES_MES = 8;
@@ -34,10 +36,6 @@ const POR_CLASE = "$2.500";
 
 /** Compra del plan de Boxeo Kids con Webpay en la agenda (solo ese plan). */
 const PAGO_URL = "https://agenda.metabolicpro.cl/reservar?cat=boxeo-kids";
-
-const AGENDA_URL = `${WHATSAPP}?text=${encodeURIComponent(
-  "Hola, quiero inscribir a mi hijo/a en Boxeo Kids (martes y jueves 18:00). ¿Me cuentas cómo reservar el cupo?",
-)}`;
 
 const QUE_TRABAJAN = [
   {
@@ -73,6 +71,12 @@ const aparecer = {
 };
 
 export function BoxeoKidsClient() {
+  const clases = useClases("BOXEO_KIDS", RESPALDO);
+  const horario = horarioCorto(clases, true) || "horario por confirmar";
+  const veces = new Set(clases.map((c) => c.weekday)).size;
+  const agendaUrl = `${WHATSAPP}?text=${encodeURIComponent(
+    `Hola, quiero inscribir a mi hijo/a en Boxeo Kids (${horario}). ¿Me cuentas cómo reservar el cupo?`,
+  )}`;
   return (
     <div className="bg-[#0A0A0A] text-white">
       <StickyAgendar href={PAGO_URL} color={ROJO} />
@@ -112,7 +116,7 @@ export function BoxeoKidsClient() {
             Técnica de boxeo, coordinación y confianza en grupos reducidos, con un profesor en cada clase.
           </p>
           <p className="mt-5 text-base font-semibold text-white" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.8)" }}>
-            {HORARIO} · <span style={{ color: AMBAR }}>{VALOR} al mes</span>
+            <span className="inline-block first-letter:uppercase">{horario}</span> · <span style={{ color: AMBAR }}>{VALOR} al mes</span>
           </p>
           <div className="mt-10 flex flex-col items-center gap-3">
             <a
@@ -123,7 +127,7 @@ export function BoxeoKidsClient() {
               Inscribir y pagar con Webpay →
             </a>
             <a
-              href={AGENDA_URL}
+              href={agendaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white/80 underline underline-offset-4"
@@ -209,14 +213,13 @@ export function BoxeoKidsClient() {
             className="text-4xl md:text-5xl"
             style={{ fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: 1.1 }}
           >
-            Dos veces<br />por semana.
+            {veces === 2 ? <>Dos veces<br />por semana.</> : <>Horario<br />de clases.</>}
           </h2>
 
           <div className="mx-auto mt-8 grid max-w-md gap-3 text-left sm:grid-cols-2">
             <div className="rounded-2xl p-5" style={{ backgroundColor: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.12)" }}>
               <p className="text-xs font-bold uppercase tracking-widest text-white/55">Horario</p>
-              <p className="mt-2 text-xl font-bold text-white">Martes y jueves</p>
-              <p className="text-3xl font-extrabold" style={{ color: AMBAR }}>18:00</p>
+              <p className="mt-2 text-xl font-bold first-letter:uppercase" style={{ color: AMBAR }}>{horario}</p>
             </div>
             <div className="rounded-2xl p-5" style={{ backgroundColor: "rgba(0,0,0,0.35)", border: "1px solid rgba(255,255,255,0.12)" }}>
               <p className="text-xs font-bold uppercase tracking-widest text-white/55">Valor por niño</p>
@@ -243,7 +246,7 @@ export function BoxeoKidsClient() {
               Inscribir y pagar con Webpay →
             </a>
             <a
-              href={AGENDA_URL}
+              href={agendaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white/80 underline underline-offset-4"
