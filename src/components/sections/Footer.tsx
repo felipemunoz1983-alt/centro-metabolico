@@ -1,7 +1,7 @@
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
-const ADDRESS = "Suárez Mujica 950, Ñuñoa · Región Metropolitana";
-const MAPS_URL = "https://maps.google.com/?q=Su%C3%A1rez%20Mujica%20950%2C%20%C3%91u%C3%B1oa%2C%20Santiago";
+export const ADDRESS = "Suárez Mujica 950, Ñuñoa · Región Metropolitana";
+export const MAPS_URL = "https://maps.google.com/?q=Su%C3%A1rez%20Mujica%20950%2C%20%C3%91u%C3%B1oa%2C%20Santiago";
 const WHATSAPP = "https://wa.me/56991377915";
 const INSTAGRAM = "https://www.instagram.com/centrometabolicpro/";
 
@@ -18,6 +18,7 @@ const serviceLinks = [
   { label: "Programa Metabólico", href: "/programa-metabolico/" },
   { label: "Reto 21 Días", href: "/reto-21-dias/" },
   { label: "Entrenamiento", href: "/entrenamiento/" },
+  { label: "Pilates con tu bebé", href: "/pilates-reformer-mama-bebe/" },
   { label: "Recovery", href: "/recovery/" },
   { label: "Presoterapia", href: "/recovery/presoterapia/" },
 ];
