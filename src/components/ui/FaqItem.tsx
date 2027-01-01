@@ -1,8 +1,10 @@
-const t = { border: "#E2E8F0", text: "#0F172A", textMid: "#475569" };
+const CLARO = { border: "#E2E8F0", text: "#0F172A", textMid: "#475569" };
+const OSCURO = { border: "rgba(255,255,255,0.15)", text: "#ffffff", textMid: "rgba(255,255,255,0.72)" };
 const BRAND = "#00AEEF";
 
-/** Pregunta desplegable sobre fondo claro. */
-export function FaqItem({ q, a, open, onClick }: { q: string; a: string; open: boolean; onClick: () => void }) {
+/** Pregunta desplegable; `oscuro` para las páginas de fondo negro. */
+export function FaqItem({ q, a, open, onClick, oscuro = false }: { oscuro?: boolean; q: string; a: string; open: boolean; onClick: () => void }) {
+  const t = oscuro ? OSCURO : CLARO;
   return (
     <div className="border-b" style={{ borderColor: t.border }}>
       <button onClick={onClick} className="flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded={open}>

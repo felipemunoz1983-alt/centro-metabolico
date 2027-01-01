@@ -11,7 +11,7 @@ import {
   TrendUp,
   UsersThree,
 } from "@phosphor-icons/react";
-import { AnimatedItem, AnimatedSection } from "@/components/ui/AnimatedSection";
+import { AnimatedItem } from "@/components/ui/AnimatedSection";
 import { FaqItem } from "@/components/ui/FaqItem";
 import { StickyAgendar } from "@/components/ui/StickyAgendar";
 import { ADDRESS, MAPS_URL } from "@/components/sections/Footer";
@@ -28,15 +28,24 @@ const BRAND = "#00AEEF";
 const AZUL = "#0078A8";
 
 const t = {
-  bg: "#ffffff",
-  bgSoft: "#F0F9FF",
-  border: "#E2E8F0",
-  text: "#0F172A",
-  textMid: "#475569",
+  bg: "#0A0A0A",
+  bgSoft: "#111827",
+  border: "rgba(255,255,255,0.15)",
+  text: "#ffffff",
+  textMid: "rgba(255,255,255,0.72)",
 };
-const display = { fontFamily: "var(--font-display)" };
+const display = { fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: "1.1" };
+const sombra = "0 2px 20px rgba(0,0,0,0.85), 0 4px 40px rgba(0,0,0,0.6)";
 
-const DATOS = ["Bebés desde los 3 meses", "Grupos reducidos", "Clases de 50 minutos", "Ñuñoa"];
+/** Interpolación lineal por tramos, como en las demás páginas de disciplina. */
+function interp(p: number, ins: number[], outs: number[]): number {
+  const n = ins.length;
+  if (p <= ins[0]) return outs[0];
+  for (let i = 0; i < n - 1; i++) {
+    if (p <= ins[i + 1]) return outs[i] + ((p - ins[i]) / (ins[i + 1] - ins[i])) * (outs[i + 1] - outs[i]);
+  }
+  return outs[n - 1];
+}
 
 const BENEFICIOS = [
   { icon: Baby, t: "Entrena con tu bebé cerca", d: "Puedes asistir sin tener que dejarlo al cuidado de otra persona." },
@@ -77,8 +86,8 @@ const fechaLarga = (f: string) => {
 function Titulo({ sobre, children, centro = false }: { sobre: string; children: ReactNode; centro?: boolean }) {
   return (
     <div className={centro ? "text-center" : ""}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: AZUL }}>{sobre}</p>
-      <h2 className="text-balance text-3xl font-bold md:text-4xl" style={{ color: t.text, ...display }}>{children}</h2>
+      <p className="mb-4 text-lg font-bold uppercase tracking-widest" style={{ color: BRAND }}>{sobre}</p>
+      <h2 className="text-balance text-[2rem] text-white sm:text-4xl md:text-5xl" style={display}>{children}</h2>
     </div>
   );
 }
@@ -121,7 +130,7 @@ function Horarios({ sesiones }: { sesiones: Sesion[] }) {
         <Titulo sobre="Horarios" centro>Encuentra tu momento.</Titulo>
         {sesiones.length === 0 ? (
           <div className="mt-8 rounded-3xl p-8 text-center md:p-12" style={{ backgroundColor: t.bgSoft, border: `1px solid ${t.border}` }}>
-            <p className="text-2xl font-bold" style={{ color: t.text, ...display }}>Próximamente en Ñuñoa.</p>
+            <p className="text-3xl text-white" style={display}>Próximamente en Ñuñoa.</p>
             <p className="mx-auto mb-7 mt-3 max-w-[46ch] text-base leading-relaxed" style={{ color: t.textMid }}>
               Estamos preparando las primeras clases, en horario de mañana. Súmate a la lista de espera
               y te avisaremos por WhatsApp cuando se abran los cupos.
@@ -145,7 +154,7 @@ function Horarios({ sesiones }: { sesiones: Sesion[] }) {
                   rel="noopener noreferrer"
                   data-evento={s.cupos ? "ReservarMama" : "ListaEsperaMama"}
                   className="inline-flex min-h-[44px] items-center rounded-xl px-5 text-sm font-bold"
-                  style={s.cupos ? { backgroundColor: AZUL, color: "#fff" } : { border: `1px solid ${AZUL}`, color: AZUL }}
+                  style={s.cupos ? { backgroundColor: AZUL, color: "#fff" } : { border: `1px solid ${BRAND}`, color: BRAND }}
                 >
                   {s.cupos ? "Reservar" : "Lista de espera"}
                 </a>
@@ -179,7 +188,7 @@ function Planes() {
                 key={p.clases}
                 className="relative flex flex-col rounded-3xl p-6"
                 style={osc
-                  ? { backgroundColor: t.text, boxShadow: "0 20px 50px rgba(0,0,0,0.18)" }
+                  ? { background: "linear-gradient(135deg, rgba(0,174,239,0.24), rgba(0,174,239,0.06))", border: "1px solid rgba(0,174,239,0.5)" }
                   : { backgroundColor: t.bg, border: `1px solid ${t.border}` }}
               >
                 {osc && (
@@ -187,9 +196,9 @@ function Planes() {
                     Mejor precio por clase
                   </span>
                 )}
-                <h3 className="text-xl font-bold" style={{ color: osc ? "#fff" : t.text, ...display }}>{p.clases} clases</h3>
-                <p className="mt-5 text-4xl font-extrabold leading-none" style={{ color: osc ? "#fff" : t.text }}>{clp(p.precio)}</p>
-                <p className="mt-1.5 text-sm" style={{ color: osc ? "rgba(255,255,255,0.75)" : t.textMid }}>
+                <h3 className="text-xl font-bold" style={{ color: t.text, ...display }}>{p.clases} clases</h3>
+                <p className="mt-5 text-4xl font-extrabold leading-none" style={{ color: BRAND }}>{clp(p.precio)}</p>
+                <p className="mt-1.5 text-sm" style={{ color: t.textMid }}>
                   {clp(Math.round(p.precio / p.clases))} por clase
                 </p>
                 <p className="mt-3 min-h-[2.5rem] text-sm font-bold" style={{ color: "#4ADE80" }}>
@@ -197,8 +206,8 @@ function Planes() {
                 </p>
                 <ul className="mb-6 mt-3 space-y-2.5">
                   {p.detalle.map((d) => (
-                    <li key={d} className="flex items-start gap-2 text-sm leading-snug" style={{ color: osc ? "rgba(255,255,255,0.85)" : t.textMid }}>
-                      <span className="shrink-0" style={{ color: osc ? BRAND : AZUL }}>✓</span>
+                    <li key={d} className="flex items-start gap-2 text-sm leading-snug" style={{ color: t.textMid }}>
+                      <span className="shrink-0" style={{ color: BRAND }}>✓</span>
                       {d}
                     </li>
                   ))}
@@ -209,7 +218,7 @@ function Planes() {
                   rel="noopener noreferrer"
                   data-evento="ElegirPlanMama"
                   className="mt-auto block w-full rounded-2xl py-3.5 text-center text-sm font-bold text-white"
-                  style={{ backgroundColor: osc ? AZUL : t.text }}
+                  style={osc ? { backgroundColor: AZUL } : { border: "1px solid rgba(255,255,255,0.45)" }}
                 >
                   Elegir este plan
                 </a>
@@ -222,82 +231,168 @@ function Planes() {
   );
 }
 
+const PILL = "mb-5 rounded-full px-6 py-2.5 text-base font-bold uppercase tracking-widest text-white lg:text-2xl";
+const pill = { backgroundColor: "rgba(0,120,168,0.55)", border: "1px solid rgba(125,217,249,0.7)", textShadow: "0 2px 14px rgba(0,0,0,0.65)" };
+/** La foto deja libre la pared: arriba en celular, a la izquierda en computador. */
+const PANEL = "absolute inset-x-0 top-[76px] flex h-[46svh] flex-col items-center justify-center px-6 text-center md:h-[30svh] lg:bottom-0 lg:right-auto lg:h-auto lg:w-[47%] lg:pl-10 lg:pr-6";
+const GRANDE = "text-4xl text-white sm:text-5xl lg:text-[4.5vw]";
+const grande = { fontFamily: "var(--font-display)", letterSpacing: "0.02em", lineHeight: "1", textShadow: sombra };
+
 export function HorarioMamaClient() {
   const [faq, setFaq] = useState<number | null>(0);
   const sesiones = useSesiones(useClases("PILATES_MAMA", SIN_CLASES).length > 0);
   const abierto = sesiones.length > 0;
   const cta = { href: abierto ? "#horarios" : WA_ESPERA, evento: abierto ? "VerCuposMama" : "ListaEsperaMama" };
 
+  const heroRef = useRef<HTMLElement>(null);
+  const descRef = useRef<HTMLElement>(null);
+  const fotoRef = useRef<HTMLDivElement>(null);
+  const darkRef = useRef<HTMLDivElement>(null);
+  const p1Ref = useRef<HTMLDivElement>(null);
+  const p2Ref = useRef<HTMLDivElement>(null);
+  const p3Ref = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const blk1Ref = useRef<HTMLDivElement>(null);
+  const blk2Ref = useRef<HTMLDivElement>(null);
+  const imgYRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const avance = (el: HTMLElement) =>
+      Math.max(0, Math.min(1, -el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - window.innerHeight)));
+    // Un bloque invisible no debe recibir clics ni foco: los paneles comparten lugar.
+    const mostrar = (el: HTMLElement | null, opacidad: number, y: number) => {
+      if (!el) return;
+      el.style.opacity = String(opacidad);
+      el.style.transform = `translateY(${y}px)`;
+      el.style.visibility = opacidad < 0.02 ? "hidden" : "visible";
+    };
+    const tick = () => {
+      if (heroRef.current) {
+        const sp = avance(heroRef.current);
+        if (fotoRef.current) fotoRef.current.style.transform = `scale(${interp(sp, [0, 1], [1, 1.1])}) translateZ(0)`;
+        if (darkRef.current) darkRef.current.style.opacity = String(interp(sp, [0, 0.6, 1], [0.1, 0.16, 0.4]));
+        mostrar(p1Ref.current, interp(sp, [0, 0.25, 0.38], [1, 1, 0]), interp(sp, [0, 0.38], [0, -60]));
+        mostrar(p2Ref.current, interp(sp, [0.38, 0.5, 0.65, 0.74], [0, 1, 1, 0]), interp(sp, [0.38, 0.74], [60, -60]));
+        mostrar(p3Ref.current, interp(sp, [0.74, 0.85, 1], [0, 1, 1]), interp(sp, [0.74, 0.85], [60, 0]));
+        if (hintRef.current) hintRef.current.style.opacity = String(interp(sp, [0, 0.1], [0.9, 0]));
+      }
+      if (descRef.current) {
+        const fijo = window.innerWidth >= 1024;
+        const dp = fijo ? avance(descRef.current) : 0;
+        mostrar(blk1Ref.current, interp(dp, [0, 0.35, 0.5], [1, 1, 0]), interp(dp, [0, 0.15, 0.5], [0, 0, -30]));
+        mostrar(blk2Ref.current, fijo ? interp(dp, [0.5, 0.65, 1], [0, 1, 1]) : 1, fijo ? interp(dp, [0.5, 0.65], [40, 0]) : 0);
+        if (imgYRef.current) imgYRef.current.style.transform = `translateY(${interp(dp, [0, 1], [60, -60])}px) scale(1.18)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <main style={{ backgroundColor: t.bg }}>
       <StickyAgendar href={cta.href} color={AZUL} label={abierto ? "Ver cupos" : "Quiero ir"} evento={cta.evento} />
 
-      {/* ── Hero: en celular la foto va arriba, sin texto sobre los rostros ── */}
-      <section className="relative overflow-hidden bg-[#0A0A0A] pt-[76px] lg:flex lg:min-h-[100svh] lg:items-center">
-        <picture>
-          <source media="(min-width: 1024px)" srcSet={`${BP}/mama-hero.webp`} width={1920} height={1080} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${BP}/mama-bebe.webp`}
-            alt="Mamá sonriendo a su bebé sobre una colchoneta, en una sala de Pilates Reformer"
-            width={1000}
-            height={1325}
-            fetchPriority="high"
-            className="h-[34svh] min-h-[240px] w-full object-cover object-[50%_38%] md:h-[46svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[62%] lg:object-[75%_50%]"
-          />
-        </picture>
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block" style={{ background: "linear-gradient(to right, #0A0A0A 0%, transparent 14%)" }} />
-        <div className="relative mx-auto w-full max-w-[1240px] px-6 pb-12 pt-6 md:px-10 lg:py-16">
-          <div className="max-w-[540px] lg:max-w-[38%]">
-            <h1 className="text-white" style={display}>
-              <span className="mb-2 block text-sm font-bold uppercase tracking-[0.2em]" style={{ color: "#7DD9F9" }}>Pilates Reformer </span>
-              <span className="block text-[2.6rem] font-bold leading-[1.02] md:text-7xl lg:text-[clamp(3rem,4.5vw,4.5rem)]">Horario Mamá</span>
+      <section ref={heroRef} style={{ height: "320vh" }} className="relative">
+        <div className="sticky top-0 h-screen min-h-[100svh] overflow-hidden bg-[#0A0A0A]" style={{ transform: "translateZ(0)" }}>
+          <div ref={fotoRef} className="absolute inset-0 origin-[50%_75%] lg:origin-[55%_50%]" style={{ willChange: "transform" }}>
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={`${BP}/mama-hero.webp`} width={1770} height={887} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${BP}/mama-vertical.webp`}
+                alt="Mamá sentada sobre un reformer le sonríe a su bebé, que juega en una alfombra junto a ella"
+                width={890}
+                height={1787}
+                fetchPriority="high"
+                className="h-full w-full object-cover object-[50%_100%] lg:object-[35%_60%]"
+              />
+            </picture>
+          </div>
+          <div ref={darkRef} className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 0.1 }} />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,12,20,0.9)_0%,rgba(8,12,20,0.72)_42%,transparent_64%)] lg:bg-[linear-gradient(to_right,rgba(8,12,20,0.9)_0%,rgba(8,12,20,0.78)_34%,transparent_54%)]" />
+
+          <div ref={p1Ref} className={PANEL} style={{ willChange: "opacity, transform" }}>
+            <h1 className="flex flex-col items-center">
+              <span className={PILL} style={pill}>Pilates Reformer </span>
+              <span className={GRANDE} style={grande}>Horario <br className="md:hidden lg:inline" /><span style={{ color: BRAND }}>Mamá.</span></span>
             </h1>
-            <p className="mt-4 text-balance text-xl font-semibold leading-snug text-white md:text-2xl">
-              Un momento para ti, sin separarte de tu bebé.
+            <p className="mt-5 text-xl font-semibold text-white md:text-2xl">Ven a entrenar con tu bebé</p>
+            <p className="mt-3 text-sm leading-relaxed md:text-lg" style={{ color: "rgba(255,255,255,0.85)" }}>
+              Desde los 3 meses · Grupos reducidos<br />Clases de 50 minutos · Ñuñoa
             </p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px] sm:text-sm font-semibold text-white">
-              {DATOS.map((d) => (
-                <li key={d} className="flex items-center gap-2"><span style={{ color: BRAND }}>✓</span>{d}</li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-wrap">
-              <Boton {...cta}>Quiero entrenar con mi bebé</Boton>
-              <Boton href="#experiencia" evento="ConocerExperienciaMama" claro>Conocer la experiencia</Boton>
+          </div>
+
+          <div ref={p2Ref} className={PANEL} style={{ opacity: 0, visibility: "hidden", willChange: "opacity, transform" }}>
+            <span className={PILL} style={pill}>A tu ritmo</span>
+            <h2 className={GRANDE} style={grande}>Un momento para ti,<br /><span style={{ color: BRAND }}>sin separarte de tu bebé.</span></h2>
+          </div>
+
+          <div ref={p3Ref} className={PANEL} style={{ opacity: 0, visibility: "hidden", willChange: "opacity, transform" }}>
+            <h2 className={GRANDE} style={grande}>
+              {abierto ? <>Ya puedes<br /><span style={{ color: BRAND }}>reservar.</span></> : <>Próximamente<br /><span style={{ color: BRAND }}>en Ñuñoa.</span></>}
+            </h2>
+            <p className="mb-6 mt-5 max-w-[40ch] text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
+              Retoma tu entrenamiento de forma progresiva y comparte con otras mamás.
+            </p>
+            <div className="flex flex-col items-center gap-2">
+              <Boton {...cta}>Quiero entrenar con mi bebé →</Boton>
+              <a href="#experiencia" data-evento="ConocerExperienciaMama" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-white underline underline-offset-4">Conocer la experiencia</a>
             </div>
-            {!abierto && (
-              <p className="mt-3 text-sm" style={{ color: "rgba(255,255,255,0.8)" }}>Próximamente en Ñuñoa · lista de espera abierta</p>
-            )}
-            <p className="mt-6 text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.8)" }}>
-              Retoma tu entrenamiento de forma progresiva, en un espacio pensado para que puedas venir con
-              tu bebé, compartir con otras mamás y dedicarte tiempo a ti misma.
-            </p>
+          </div>
+
+          <div ref={hintRef} className="pointer-events-none absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2" style={{ opacity: 0.9 }}>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-white" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9)" }}>Scroll</span>
+            <div className="h-7 w-px" style={{ background: `linear-gradient(to bottom, ${BRAND}, transparent)` }} />
           </div>
         </div>
       </section>
 
-      {/* ── Conexión ── */}
-      <section className="px-6 py-16 md:px-10 md:py-24">
-        <div className="mx-auto grid max-w-[1100px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <AnimatedSection>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[4/3] lg:aspect-[4/5]">
-              <Image src={`${BP}/mama-grupo.webp`} alt="Tres mamás conversan sentadas en colchonetas, cada una con su bebé al frente" fill className="object-cover" style={{ objectPosition: "50% 65%" }} sizes="(max-width: 1024px) 100vw, 50vw" />
-            </div>
-          </AnimatedSection>
-          <AnimatedSection>
-            <Titulo sobre="Un tiempo para ti">Ser mamá también es darte tiempo para ti.</Titulo>
-            <div className="mt-5 max-w-[58ch] space-y-4 text-base leading-relaxed" style={{ color: t.textMid }}>
-              <p>Sabemos que encontrar un momento para entrenar puede ser difícil cuando tienes un bebé.</p>
-              <p>
-                Por eso creamos un horario especial de Pilates Reformer donde puedes moverte, fortalecer tu
-                cuerpo y disfrutar de un espacio para ti, mientras tu bebé permanece cerca y a tu vista.
+      {/* ── Conexión y clase: dos bloques sobre una misma pantalla fija ── */}
+      <section ref={descRef} className="relative lg:h-[200vh]">
+        <span id="experiencia" className="absolute top-1/2 lg:top-[65%]" />
+        <div className="flex items-center overflow-hidden bg-[#0A0A0A] lg:sticky lg:top-0 lg:h-screen">
+          <div className="relative z-10 flex h-full w-full flex-col justify-center gap-16 px-6 py-16 sm:px-10 md:px-16 lg:w-1/2 lg:pb-0 lg:pt-[76px]">
+            <div ref={blk1Ref} className="lg:absolute lg:inset-x-16" style={{ willChange: "opacity, transform" }}>
+              <Titulo sobre="Un tiempo para ti">Ser mamá también es darte tiempo para ti.</Titulo>
+              <div className="mt-6 space-y-4 text-base leading-relaxed" style={{ color: t.textMid }}>
+                <p>Sabemos que encontrar un momento para entrenar puede ser difícil cuando tienes un bebé.</p>
+                <p>
+                  Por eso creamos un horario especial de Pilates Reformer donde puedes moverte, fortalecer tu
+                  cuerpo y disfrutar de un espacio para ti, mientras tu bebé permanece cerca y a tu vista.
+                </p>
+                <p>Puedes detenerte cuando necesites alimentarlo, atenderlo o simplemente acompañarlo.</p>
+              </div>
+              <p className="mt-6 text-balance text-2xl leading-snug" style={{ color: BRAND, ...display }}>
+                Tú marcas el ritmo. Nosotros te acompañamos.
               </p>
-              <p>Puedes detenerte cuando necesites alimentarlo, atenderlo o simplemente acompañarlo.</p>
             </div>
-            <p className="mt-7 text-balance text-2xl font-bold leading-snug" style={{ color: AZUL, ...display }}>
-              Tú marcas el ritmo. Nosotros te acompañamos.
-            </p>
-          </AnimatedSection>
+
+            <div ref={blk2Ref} className="lg:absolute lg:inset-x-16 lg:opacity-0" style={{ willChange: "opacity, transform" }}>
+              <Titulo sobre="50 minutos">¿Cómo será tu clase?</Titulo>
+              <ol className="mt-5">
+                {CLASE.map((c) => (
+                  <li key={c.t} className="border-b border-white/10 py-3">
+                    <h3 className="flex items-baseline justify-between gap-3 text-base">
+                      <span className="flex gap-3 font-semibold text-white"><span style={{ color: BRAND }}>✓</span>{c.t}</span>
+                      <span className="shrink-0 font-bold" style={{ color: BRAND }}>{c.min} min</span>
+                    </h3>
+                    <p className="mt-1 pl-7 text-sm leading-snug" style={{ color: t.textMid }}>{c.d}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mb-5 mt-3 text-sm" style={{ color: t.textMid }}>Los tiempos son una guía: se adaptan al grupo y a lo que tu bebé necesite.</p>
+              {/* Centrado en computador: el botón de contacto flota a la izquierda. */}
+              <div className="lg:flex lg:justify-center"><Boton {...cta}>Quiero entrenar con mi bebé →</Boton></div>
+            </div>
+          </div>
+          <div className="relative hidden h-full flex-1 overflow-hidden lg:block">
+            <div ref={imgYRef} className="absolute inset-0" style={{ willChange: "transform" }}>
+              <Image src={`${BP}/mama-grupo.webp`} alt="Tres mamás conversan sentadas en colchonetas, cada una con su bebé al frente" fill className="object-cover" style={{ objectPosition: "50% 65%" }} sizes="50vw" />
+            </div>
+            <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to right, rgba(10,10,10,1) 0%, rgba(10,10,10,0.3) 30%, transparent 60%)" }} />
+          </div>
         </div>
       </section>
 
@@ -308,7 +403,7 @@ export function HorarioMamaClient() {
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFICIOS.map((b, i) => (
               <AnimatedItem key={b.t} index={i % 3}>
-                <b.icon size={32} color={AZUL} aria-hidden="true" />
+                <b.icon size={32} color={BRAND} aria-hidden="true" />
                 <h3 className="mt-3 text-lg font-bold" style={{ color: t.text }}>{b.t}</h3>
                 <p className="mt-1.5 text-base leading-relaxed" style={{ color: t.textMid }}>{b.d}</p>
               </AnimatedItem>
@@ -317,36 +412,11 @@ export function HorarioMamaClient() {
         </div>
       </section>
 
-      {/* ── La clase: el largo de cada tramo es proporcional a sus minutos ── */}
-      <section id="experiencia" className="scroll-mt-20 px-6 py-16 md:px-10 md:py-24">
-        <div className="mx-auto max-w-[1100px]">
-          <Titulo sobre="50 minutos" centro>¿Cómo será tu clase?</Titulo>
-          <div className="mt-10 flex h-3 gap-1 overflow-hidden rounded-full" aria-hidden="true">
-            {CLASE.map((c, i) => (
-              <span key={c.t} style={{ flexGrow: c.min, flexBasis: 0, backgroundColor: i === 1 ? AZUL : "#7CCBEA" }} />
-            ))}
-          </div>
-          <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {CLASE.map((c) => (
-              <li key={c.t}>
-                <p className="text-sm font-bold" style={{ color: AZUL }}>{c.min} minutos</p>
-                <h3 className="mt-1 text-lg font-bold" style={{ color: t.text }}>{c.t}</h3>
-                <p className="mt-1.5 text-base leading-relaxed" style={{ color: t.textMid }}>{c.d}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 text-center text-sm" style={{ color: t.textMid }}>
-            Los tiempos son una guía: se adaptan al grupo y a lo que tu bebé necesite.
-          </p>
-        </div>
-      </section>
-
       {/* ── El espacio del bebé ── */}
-      <section className="px-6 py-16 md:px-10 md:py-24" style={{ backgroundColor: t.text }}>
+      <section className="px-6 py-16 md:px-10 md:py-24">
         <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: "#7DD9F9" }}>El espacio de tu bebé</p>
-            <h2 className="text-balance text-3xl font-bold text-white md:text-4xl" style={display}>Cerca de ti mientras entrenas.</h2>
+            <Titulo sobre="El espacio de tu bebé">Cerca de ti mientras entrenas.</Titulo>
             <p className="mt-5 text-base leading-relaxed" style={{ color: "rgba(255,255,255,0.8)" }}>
               {MAMA.sala
                 ? "Durante la clase, tu bebé permanece en un espacio individual acondicionado, separado de los equipos y dentro de tu campo visual."
@@ -373,7 +443,7 @@ export function HorarioMamaClient() {
       </section>
 
       {/* ── ¿Es para mí? ── */}
-      <section className="px-6 py-16 md:px-10 md:py-24">
+      <section className="px-6 py-16 md:px-10 md:py-24" style={{ backgroundColor: t.bgSoft }}>
         <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <Titulo sobre="¿Es para mí?">¿Puedo participar?</Titulo>
@@ -381,14 +451,14 @@ export function HorarioMamaClient() {
               Este programa está pensado para mamás que desean retomar progresivamente el entrenamiento
               después del embarazo. No es necesario tener experiencia previa en Pilates.
             </p>
-            <p className="mt-7 text-balance text-xl font-bold leading-snug" style={{ color: AZUL, ...display }}>
+            <p className="mt-7 text-balance text-2xl leading-snug" style={{ color: BRAND, ...display }}>
               Cada recuperación es diferente. Queremos acompañarte respetando tu proceso.
             </p>
           </div>
           <ul className="space-y-4 self-center">
             {REQUISITOS.map((r) => (
               <li key={r} className="flex gap-3 text-base leading-relaxed" style={{ color: t.text }}>
-                <span className="font-bold" style={{ color: AZUL }}>✓</span>{r}
+                <span className="font-bold" style={{ color: BRAND }}>✓</span>{r}
               </li>
             ))}
           </ul>
@@ -407,7 +477,7 @@ export function HorarioMamaClient() {
               <Link key={c.t} href={c.href} className="rounded-2xl p-6" style={{ backgroundColor: t.bg, border: `1px solid ${t.border}` }}>
                 <h3 className="text-lg font-bold" style={{ color: t.text }}>{c.t}</h3>
                 <p className="mt-1.5 text-base leading-relaxed" style={{ color: t.textMid }}>{c.d}</p>
-                <span className="mt-4 inline-block text-sm font-bold" style={{ color: AZUL }}>Conocer más →</span>
+                <span className="mt-4 inline-block text-sm font-bold" style={{ color: BRAND }}>Conocer más →</span>
               </Link>
             ))}
           </div>
@@ -421,20 +491,20 @@ export function HorarioMamaClient() {
           <Titulo sobre="Preguntas frecuentes" centro>Antes de venir con tu bebé</Titulo>
           <div className="mt-8">
             {FAQ_MAMA.map((f, i) => (
-              <FaqItem key={f.q} q={f.q} a={f.a} open={faq === i} onClick={() => setFaq(faq === i ? null : i)} />
+              <FaqItem key={f.q} oscuro q={f.q} a={f.a} open={faq === i} onClick={() => setFaq(faq === i ? null : i)} />
             ))}
           </div>
           <p className="mt-6 text-center text-base" style={{ color: t.textMid }}>
             {ADDRESS}{" · "}
-            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2" style={{ color: AZUL }}>Ver en el mapa</a>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2" style={{ color: BRAND }}>Ver en el mapa</a>
           </p>
         </div>
       </section>
 
       {/* ── Cierre ── */}
-      <section className="px-6 py-16 text-center md:px-10 md:py-24" style={{ backgroundColor: t.text }}>
+      <section className="px-6 py-16 text-center md:px-10 md:py-24" style={{ backgroundColor: t.bgSoft }}>
         <div className="mx-auto max-w-[640px]">
-          <h2 className="text-balance text-3xl font-bold text-white md:text-5xl" style={display}>También mereces un momento para ti.</h2>
+          <h2 className="text-balance text-4xl text-white md:text-6xl" style={display}>También mereces un momento para ti.</h2>
           <p className="mt-5 text-lg leading-relaxed" style={{ color: "rgba(255,255,255,0.8)" }}>
             Vuelve a disfrutar del movimiento, comparte con otras mamás y descubre una nueva forma de
             entrenar junto a tu bebé.

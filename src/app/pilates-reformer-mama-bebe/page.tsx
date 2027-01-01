@@ -7,7 +7,7 @@ const URL = `${SITE_URL}${RUTA_MAMA}/`;
 const TITULO = "Pilates Reformer con tu bebé en Ñuñoa | Metabolic Pro";
 const DESCRIPCION =
   "Vuelve a entrenar con tu bebé desde los 3 meses. Conoce Horario Mamá, nuestras clases de Pilates Reformer en grupos reducidos en Ñuñoa.";
-const IMAGEN = { url: "/mama-og.jpg", width: 1200, height: 630, alt: "Mamá y su bebé sobre una colchoneta en una sala de Pilates Reformer" };
+const IMAGEN = { url: "/mama-og.jpg", width: 1200, height: 630, alt: "Mamá sobre un reformer le sonríe a su bebé. Pilates Reformer, Horario Mamá: ven a entrenar con tu bebé" };
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
