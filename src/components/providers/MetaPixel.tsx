@@ -13,12 +13,13 @@ import { usePathname } from "next/navigation";
  *   La reserva confirmada (Schedule) la envía la propia agenda
  *   (agenda.metabolicpro.cl) con el mismo píxel.
  * - "Contact" al hacer clic en WhatsApp.
+ * - El evento que indique `data-evento` en el enlace (p. ej. "ListaEsperaMama").
  *
  * No envía datos personales ni de salud: solo la página y el tipo de clic.
  */
 type Fbq = (...args: unknown[]) => void;
 
-function fbq(...args: unknown[]) {
+export function fbq(...args: unknown[]) {
   const f = (window as unknown as { fbq?: Fbq }).fbq;
   if (typeof f === "function") f(...args);
 }
@@ -45,6 +46,9 @@ export function MetaPixel() {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a");
       const href = a?.href ?? "";
+      if (a?.dataset.evento) {
+        fbq("trackCustom", a.dataset.evento, { pagina: window.location.pathname });
+      }
       if (href.includes("agenda.metabolicpro.cl")) {
         fbq("trackCustom", "AbrirAgenda", { pagina: window.location.pathname });
       } else if (href.includes("wa.me/") || href.includes("api.whatsapp.com")) {

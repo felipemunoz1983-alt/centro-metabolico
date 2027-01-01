@@ -7,7 +7,18 @@ import { useState, useEffect } from "react";
  * Da acceso a la reserva en cualquier punto del scroll (las páginas de
  * programa son muy largas y el CTA de precio queda al fondo).
  */
-export function StickyAgendar({ href, color }: { href: string; color: string }) {
+export function StickyAgendar({
+  href,
+  color,
+  label = "Agendar",
+  evento,
+}: {
+  href: string;
+  color: string;
+  label?: string;
+  /** Evento de medición al hacer clic (ver MetaPixel). */
+  evento?: string;
+}) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -20,7 +31,8 @@ export function StickyAgendar({ href, color }: { href: string; color: string }) 
   return (
     <a
       href={href}
-      aria-label="Agendar"
+      aria-label={label}
+      data-evento={evento}
       className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white transition-all duration-300"
       style={{
         backgroundColor: color,
@@ -30,7 +42,7 @@ export function StickyAgendar({ href, color }: { href: string; color: string }) 
         pointerEvents: show ? "auto" : "none",
       }}
     >
-      Agendar →
+      {label} →
     </a>
   );
 }

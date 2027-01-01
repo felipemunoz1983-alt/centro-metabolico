@@ -6,10 +6,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PlanesPricing } from "@/components/sections/PlanesPricing";
+import { FaqItem } from "@/components/ui/FaqItem";
 import { PLANES_FAQ } from "@/lib/planes";
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan } from "@/lib/contacto";
+import { RUTA_MAMA } from "@/lib/mama";
 import { HORARIOS_URL, horarioCorto, respaldo, useClases } from "@/lib/horarios";
 const BRAND = "#00AEEF";
 const PILATES = "#EC4899";
@@ -44,6 +46,24 @@ const cards = [
       "Bajo impacto: ideal si vuelves de una lesión o partes de cero",
       "Complementa tu entrenamiento de fuerza sin sobrecargarte",
     ],
+  },
+  {
+    // Página propia y plan propio: no entra en los planes de adultos.
+    id: "pilates-mama",
+    waLabel: "Pilates Reformer Horario Mamá",
+    badge: "HORARIO MAMÁ",
+    name: "Pilates\nReformer",
+    tagline: "Vuelve a entrenar a tu ritmo, acompañada de tu bebé.",
+    image: `${BP}/mama-bebe.webp`,
+    focusPoint: "50% 35%",
+    href: RUTA_MAMA,
+    gradient: "linear-gradient(135deg, #0C4A6E 0%, #00AEEF 100%)",
+    color: BRAND,
+    planLabel: "Desde los 3 meses",
+    cta: "Conocer más",
+    evento: "ConocerHorarioMama",
+    sessions: "",
+    bullets: [],
   },
   {
     id: "funcional",
@@ -126,7 +146,7 @@ const cards = [
 ];
 
 /* ── Tarjeta con parallax independiente ─────────────────────────── */
-type Card = typeof cards[0] & { focusPoint?: string };
+type Card = typeof cards[0] & { focusPoint?: string; cta?: string; evento?: string };
 
 const BOXEO_KIDS = respaldo("BOXEO_KIDS", [[[2, 4], ["18:00"]]]);
 
@@ -220,10 +240,11 @@ function TrainingCard({ card, index }: { card: Card; index: number }) {
           {card.href ? (
             <Link
               href={card.href}
+              data-evento={card.evento}
               className="flex items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-base font-bold text-white w-full transition-all"
               style={{ backgroundColor: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.35)" }}
             >
-              Ver más <span className="text-lg">+</span>
+              {card.cta ?? "Ver más"} <span className="text-lg">+</span>
             </Link>
           ) : (
             <button
@@ -275,6 +296,8 @@ function TrainingCard({ card, index }: { card: Card; index: number }) {
 
 /* ── Parrilla semanal ───────────────────────────────────────────── */
 const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"] as const;
+/** Solo aparece en la parrilla y en la leyenda cuando la agenda ya tiene clases. */
+const HORARIO_MAMA = "Pilates Horario Mamá";
 const PROG: Record<string, string> = {
   Pilates: PILATES,
   Funcional: "#00AEEF",
@@ -284,6 +307,7 @@ const PROG: Record<string, string> = {
   "Boxeo Kids": "#B45309",
   // Verde oscuro para que el texto blanco se lea.
   Movilidad: "#047857",
+  [HORARIO_MAMA]: "#0078A8",
 };
 type Rows = { time: string; cells: Record<string, string[]> }[];
 
@@ -299,6 +323,7 @@ const DESDE_AGENDA: Record<string, string> = {
   HIBRIDO: "Híbrido",
   BOXEO_KIDS: "Boxeo Kids",
   MOVILIDAD: "Movilidad",
+  PILATES_MAMA: HORARIO_MAMA,
 };
 // weekday de la agenda: 0 = domingo.
 const DIA_DE: string[] = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
@@ -375,6 +400,7 @@ const etiqueta = (p: string) => ETIQUETA[p] ?? p;
 
 function WeeklySchedule() {
   const rows = useParrilla();
+  const conMama = rows.some((r) => Object.values(r.cells).some((c) => c.includes(HORARIO_MAMA)));
   const cols = "72px repeat(7, 1fr)";
   return (
     <section className="px-4 pb-20 md:px-6">
@@ -434,7 +460,7 @@ function WeeklySchedule() {
 
         {/* Leyenda */}
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          {Object.entries(PROG).map(([name, color]) => (
+          {Object.entries(PROG).filter(([name]) => name !== HORARIO_MAMA || conMama).map(([name, color]) => (
             <span key={name} className="flex items-center gap-2 text-sm" style={{ color: t.textMid }}>
               <span className="h-3 w-3 rounded-full" style={{ backgroundColor: color }} />
               {etiqueta(name)}
@@ -479,27 +505,6 @@ const EJEMPLO = [
   { dia: "Jueves", clase: "Funcional", color: "#00AEEF" },
   { dia: "Sábado", clase: "Híbrido", color: "#7C3AED" },
 ];
-
-function FaqItem({ q, a, open, onClick }: { q: string; a: string; open: boolean; onClick: () => void }) {
-  return (
-    <div className="border-b" style={{ borderColor: t.border }}>
-      <button onClick={onClick} className="flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded={open}>
-        <span className="text-base font-semibold sm:text-lg" style={{ color: t.text }}>{q}</span>
-        <span
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-lg transition-transform"
-          style={{ backgroundColor: "rgba(0,174,239,0.1)", color: BRAND, transform: open ? "rotate(45deg)" : "rotate(0)" }}
-        >
-          +
-        </span>
-      </button>
-      <div className="grid transition-all duration-300" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
-        <div className="overflow-hidden">
-          <p className="pb-5 text-sm leading-relaxed sm:text-base" style={{ color: t.textMid }}>{a}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function PlanesSection() {
   const [faq, setFaq] = useState<number | null>(0);
