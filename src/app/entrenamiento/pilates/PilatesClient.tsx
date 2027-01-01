@@ -17,9 +17,8 @@ const PILATES = "#EC4899";
 /** Solo respaldo (y HTML inicial): los horarios vigentes los entrega la agenda. */
 const RESPALDO = respaldo("PILATES", [
   [[1, 2, 3, 4, 5], ["08:30", "09:30", "10:30"]],
-  [[5], ["11:00"]],
-  [[2, 4, 5], ["18:00", "19:00"]],
-  [[2, 4], ["20:00"]],
+  [[1, 2, 3, 4, 5], ["18:00", "19:00"]],
+  [[1, 2, 3, 4], ["20:00"]],
   [[6, 0], ["09:00", "10:00", "11:00"]],
 ]);
 
@@ -250,7 +249,7 @@ export function PilatesClient() {
         titulo="Horarios de Pilates"
         color={PILATES}
         clases={clases}
-        nota="Desde el lunes 11 de enero. Cada clase dura 60 minutos."
+        nota="Desde el lunes 11 de enero. Cada clase dura 50 minutos."
       />
     </div>
   );

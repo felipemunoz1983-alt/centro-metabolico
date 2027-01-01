@@ -367,11 +367,11 @@ const ROWS: Rows = [
   { time: "09:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
   { time: "10:00", cells: { "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates", "Movilidad"] } },
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "11:00", cells: { Vie: ["Pilates"], "Sáb": ["Pilates"], Dom: ["Fuerza", "Pilates"] } },
+  { time: "11:00", cells: { "Sáb": ["Pilates"], Dom: ["Fuerza", "Pilates"] } },
   { time: "12:30", cells: { "Mié": ["Fuerza"] } },
-  { time: "18:00", cells: { Lun: ["Funcional", "Fuerza"], Mar: ["Fuerza", "Pilates", "Boxeo Kids"], "Mié": ["Funcional", "Fuerza"], Jue: ["Fuerza", "Pilates", "Boxeo Kids"], Vie: ["Pilates"] } },
-  { time: "19:00", cells: { Lun: ["Funcional", "Fuerza"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Funcional", "Fuerza"], Jue: ["Fuerza", "Híbrido", "Pilates"], Vie: ["Pilates"] } },
-  { time: "20:00", cells: { Mar: ["Pilates"], Jue: ["Pilates"] } },
+  { time: "18:00", cells: { Lun: ["Pilates", "Funcional", "Fuerza"], Mar: ["Fuerza", "Pilates", "Boxeo Kids"], "Mié": ["Pilates", "Funcional", "Fuerza"], Jue: ["Fuerza", "Pilates", "Boxeo Kids"], Vie: ["Pilates"] } },
+  { time: "19:00", cells: { Lun: ["Pilates", "Funcional", "Fuerza"], Mar: ["Fuerza", "Híbrido", "Pilates"], "Mié": ["Pilates", "Funcional", "Fuerza"], Jue: ["Fuerza", "Híbrido", "Pilates"], Vie: ["Pilates"] } },
+  { time: "20:00", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"] } },
 ];
 
 /**
