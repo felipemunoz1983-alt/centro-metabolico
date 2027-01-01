@@ -12,7 +12,7 @@ import { PLANES_FAQ } from "@/lib/planes";
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { waPlan } from "@/lib/contacto";
 import { RUTA_MAMA } from "@/lib/mama";
-import { HORARIOS_URL, horarioCorto, respaldo, useClases } from "@/lib/horarios";
+import { escucharHorarios, horarioCorto, respaldo, useClases } from "@/lib/horarios";
 const BRAND = "#00AEEF";
 const PILATES = "#EC4899";
 
@@ -356,25 +356,14 @@ function rowsDesdeAgenda(clases: { program: string; weekday: number; time: strin
 
 function useParrilla(): Rows {
   const [rows, setRows] = useState<Rows>(ROWS);
-  useEffect(() => {
-    let vivo = true;
-    fetch(HORARIOS_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (vivo && j?.clases?.length) setRows(rowsDesdeAgenda(j.clases));
-      })
-      .catch(() => {});
-    return () => {
-      vivo = false;
-    };
-  }, []);
+  useEffect(() => escucharHorarios((clases) => setRows(rowsDesdeAgenda(clases))), []);
   return rows;
 }
 
 const ROWS: Rows = [
   { time: "08:00", cells: { Lun: ["Fuerza"], Mar: ["Fuerza"], "Mié": ["Fuerza"], Vie: ["Fuerza"] } },
   { time: "08:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
-  { time: "09:00", cells: { "Sáb": ["Pilates"] } },
+  { time: "09:00", cells: { "Sáb": ["Pilates"], Dom: ["Pilates"] } },
   { time: "09:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },
   { time: "10:00", cells: { "Sáb": ["Funcional", "Pilates"], Dom: ["Fuerza", "Pilates", "Movilidad"] } },
   { time: "10:30", cells: { Lun: ["Pilates"], Mar: ["Pilates"], "Mié": ["Pilates"], Jue: ["Pilates"], Vie: ["Pilates"] } },

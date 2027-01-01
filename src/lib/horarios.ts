@@ -67,21 +67,36 @@ export function resumirTardes(clases: Clase[]): string | null {
   return `${nombrarDias([...new Set(tardes.map((c) => c.weekday))])} desde ${desde}`;
 }
 
+/**
+ * Pide la parrilla a la agenda al cargar y cada vez que se vuelve a la pestaña,
+ * para que una página ya abierta muestre los cambios. Devuelve cómo dejar de escuchar.
+ */
+export function escucharHorarios(alRecibir: (clases: Clase[]) => void): () => void {
+  let vivo = true;
+  const pedir = () => {
+    if (document.visibilityState === "hidden") return;
+    fetch(HORARIOS_URL, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { clases?: Clase[] } | null) => {
+        if (vivo && j?.clases?.length) alRecibir(j.clases);
+      })
+      .catch(() => {});
+  };
+  pedir();
+  document.addEventListener("visibilitychange", pedir);
+  return () => {
+    vivo = false;
+    document.removeEventListener("visibilitychange", pedir);
+  };
+}
+
 /** Clases de una disciplina. `respaldo` se muestra hasta que responde la agenda. */
 export function useClases(program: string, respaldo: Clase[]): Clase[] {
   const [clases, setClases] = useState(respaldo);
-  useEffect(() => {
-    let vivo = true;
-    fetch(HORARIOS_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j: { clases?: Clase[] } | null) => {
-        // Con respuesta válida manda la agenda, aunque la disciplina quede sin clases.
-        if (vivo && j?.clases?.length) setClases(j.clases.filter((c) => c.program === program));
-      })
-      .catch(() => {});
-    return () => {
-      vivo = false;
-    };
-  }, [program]);
+  // Con respuesta válida manda la agenda, aunque la disciplina quede sin clases.
+  useEffect(
+    () => escucharHorarios((todas) => setClases(todas.filter((c) => c.program === program))),
+    [program],
+  );
   return clases;
 }
